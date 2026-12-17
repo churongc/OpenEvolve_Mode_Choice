@@ -1,0 +1,19 @@
+{
+  "valid": true,
+  "metrics": {
+    "combined_score": 0.5,
+    "feature_count": 5.0,
+    "fitness_epoch": 0,
+    "fitness_is_stale": 0.0,
+    "evaluation_iteration": 0
+  },
+  "evaluation": "4b52b5abd4b12c94-a2474ec139824f08aae592d2b38d7eeb",
+  "evaluation_attempt": "attempt-fzaqek7o",
+  "code_sha256": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e",
+  "design_rationale": "Simple MNL: three alternative constants, one shared time coefficient and one shared cost coefficient.",
+  "reused_from": "/home/mode_choice/projects/cse595-evolve/mode_choice/results/simple_start_grouped_v4_01",
+  "source_metrics": {
+    "combined_score": 0.5,
+    "feature_count": 5.0
+  }
+}

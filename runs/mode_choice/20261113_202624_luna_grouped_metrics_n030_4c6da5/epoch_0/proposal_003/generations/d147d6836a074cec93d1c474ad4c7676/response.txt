@@ -1,0 +1,37 @@
+<design_rationale>
+- Keep the three reference-coded constants and shared time/cost effects, but replace three mode-time deviations with a single PT-specific time component.
+- PT has distinct access, waiting, transfer, and interchange burdens; representing those with one shared PT burden coefficient adds interpretable flexibility without spending multiple parameters. Its value is an empirical hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+=======
+    "pt_nonride_burden",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+=======
+    # PT-specific access, waiting, interchange, and transfer burden.
+    x[:, 2, 5] = [
+        sum(float(row[key]) for key in (
+            "pt_access_time_min",
+            "pt_waiting_time_min",
+            "pt_transfer_walking_time_min",
+        )) / 60.0 + float(row["pt_n_interchanges"])
+        for row in rows
+    ]
+
+>>>>>>> REPLACE

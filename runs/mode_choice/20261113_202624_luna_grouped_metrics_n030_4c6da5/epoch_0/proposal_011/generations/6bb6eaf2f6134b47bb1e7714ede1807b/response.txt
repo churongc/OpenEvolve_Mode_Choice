@@ -1,0 +1,35 @@
+<design_rationale>
+- Keep the supported alternative constants, shared cost, and mode-specific time sensitivities; replace the redundant shared time curve with a PT-specific service-burden term.
+- PT access, waiting, transfer walking, and interchange burden may explain utility differences beyond total PT time. Its effect is a hypothesis and may overlap with the existing PT-time term.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_deviation",
+    "log_time_hours",
+=======
+    "car_time_deviation",
+    "pt_nonride_burden",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+=======
+    # PT-specific access, waiting, transfer walking, and interchange burden.
+    x[:, 2, 8] = [
+        sum(float(row[key]) for key in (
+            "pt_access_time_min",
+            "pt_waiting_time_min",
+            "pt_transfer_walking_time_min",
+        )) / 60.0 + float(row["pt_n_interchanges"])
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-bykh_eoi",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:48:13.662390+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0
+    },
+    "details": {
+      "evaluation": "b1af4b0882aeefe2-1274b341af96485c8694b0ccc061ecc1"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+<design_rationale>
+- Keep the strong shared time, cost, constants, and mode-specific terms, but remove redundant PT time-composition features and the unsupported car-only curvature.
+- Replace those columns with one shared squared-time basis across all modes, allowing diminishing time disutility without tying curvature to car alone. Benefit is a more parsimonious, interpretable time curve; validation benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_squared",
+    "PT_rail_time",
+    "PT_bus_time",
+    "PT_transfer_walk_time",
+=======
+    "time_squared_shared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # A modest curvature basis lets the car time penalty flatten on long trips.
+    x[:, 3, 11] = [
+        (float(row["time_car_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # PT time composition: distinguish in-vehicle rail/bus and transfer walking.
+    x[:, 2, 12] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 13] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 14] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0 for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+=======
+    # Shared curvature basis allows diminishing time disutility across modes.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            (float(row[f"time_{mode}_min"]) / 60.0) ** 2
+            for row in rows
+        ]
+
+    # Distance can make cycling relatively less attractive.
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        (3, "car", 7),
+=======
+        (3, "car", 7),
+>>>>>>> REPLACE

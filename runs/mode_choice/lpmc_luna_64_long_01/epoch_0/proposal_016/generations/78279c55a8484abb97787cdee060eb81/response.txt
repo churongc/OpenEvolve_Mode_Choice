@@ -1,0 +1,28 @@
+<design_rationale>
+- Add PT-specific access, waiting, and transfer-walking time terms while retaining total PT time.
+- Their shared coefficients allow these components to have different estimated disutilities; correlated inputs may limit the benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_pt",
+    "pt_interchanges",
+]
+=======
+    "age_pt",
+    "pt_interchanges",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "pt_transfer_walk_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        for col, key in enumerate(
+=======
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        out[i, 2, 39] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 40] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 41] = -number(row, "pt_transfer_walking_time_min") / 60.0
+        for col, key in enumerate(
+>>>>>>> REPLACE

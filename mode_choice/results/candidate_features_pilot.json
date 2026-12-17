@@ -1,0 +1,31 @@
+{
+  "candidate": "candidate_features",
+  "split_file": "splits_pilot.json",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost"
+  ],
+  "n_parameters": 5,
+  "parameters": {
+    "ASC_cycle": -3.8291145748173046,
+    "ASC_pt": -0.496877145193708,
+    "ASC_car": -1.1765905624073048,
+    "beta_time_per_hour": -5.331446520241287,
+    "beta_cost": -0.16751219223781533
+  },
+  "converged": true,
+  "iterations": 18,
+  "train": {
+    "n": 43812,
+    "mean_nll": 0.9219531685229889,
+    "accuracy": 0.604354971240756
+  },
+  "validation": {
+    "n": 10954,
+    "mean_nll": 0.9148805980995505,
+    "accuracy": 0.6010589738908162
+  }
+}

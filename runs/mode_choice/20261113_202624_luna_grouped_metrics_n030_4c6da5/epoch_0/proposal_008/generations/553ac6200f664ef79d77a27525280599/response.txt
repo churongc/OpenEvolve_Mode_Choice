@@ -1,0 +1,113 @@
+<design_rationale>
+- Preserve the strong constants, shared time/cost, and supported access and traveler effects.
+- Remove redundant PT time-component terms and replace the car-only curvature with a shared quadratic time basis, allowing diminishing time disutility across modes.
+- The curvature is an interpretable flexibility improvement, though its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "car_time_squared",
+    "PT_rail_time",
+    "PT_bus_time",
+    "PT_transfer_walk_time",
+    "cycling_distance",
+=======
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "time_squared_shared",
+    "cycling_distance",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # A modest curvature basis lets the car time penalty flatten on long trips.
+    x[:, 3, 11] = [
+        (float(row["time_car_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # PT time composition: distinguish in-vehicle rail/bus and transfer walking.
+    x[:, 2, 12] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 13] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 14] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 15] = [
+=======
+    # Shared quadratic time basis permits diminishing marginal disutility by mode.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            (float(row[f"time_{mode}_min"]) / 60.0) ** 2 for row in rows
+        ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 16] = [
+=======
+    x[:, 3, 13] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 17] = [
+=======
+    x[:, 3, 14] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 2, 18] = [
+=======
+    x[:, 2, 15] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 1, 19] = [
+=======
+    x[:, 1, 16] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 20] = [
+=======
+    x[:, 3, 17] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 21] = [
+=======
+    x[:, 3, 18] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 22] = [
+=======
+    x[:, 3, 19] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 2, 23] = [
+=======
+    x[:, 2, 20] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 3, 24] = [
+=======
+    x[:, 3, 21] = [
+>>>>>>> REPLACE

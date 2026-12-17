@@ -1,0 +1,52 @@
+<design_rationale>
+- Keep three alternative constants and shared time/cost effects; add mode-specific time deviations for cycle, PT and car.
+- This allows travel-time sensitivity to vary by mode while preserving an interpretable shared baseline. Whether the extra flexibility improves validation fit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 4] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    return x
+=======
+        x[:, alternative, 4] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    # Mode-specific deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+    return x
+>>>>>>> REPLACE

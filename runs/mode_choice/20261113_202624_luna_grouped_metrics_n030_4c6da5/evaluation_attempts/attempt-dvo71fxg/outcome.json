@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-dvo71fxg",
+  "status": "complete",
+  "finished_at": "2026-11-14T01:27:46.299160+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.522215188592041,
+      "feature_count": 12.0
+    },
+    "details": {
+      "evaluation": "6ff6a246014a0a13-64f5516263fc4adb993ead2de33332c4",
+      "feedback": "Validation NLL=0.840925; accuracy=0.6290; reference NLL=0.919124; train NLL=0.842716.\nColumns=12; effective rank=12; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=3e-12.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification."
+    }
+  }
+}

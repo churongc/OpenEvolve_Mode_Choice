@@ -1,0 +1,13 @@
+% Requires \usepackage{graphicx}. Copy search_progress.pdf beside this snippet.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{search_progress.pdf}
+  \caption{One search trajectory from a simple MNL baseline. Points show evaluated
+  proposals; the line tracks the incumbent selected by validation NLL. The lower
+  panel reports that same incumbent's accuracy, not the maximum accuracy seen.
+  Dotted vertical markers indicate proposals without evaluation records.
+  Test performance is not used in this trajectory.}
+  \label{fig:search-progress}
+\end{figure}
+
+In this run, 29 of 30 proposal slots yielded valid evaluations. The final best validation NLL was first reached at proposal 14, decreasing from 0.9191 to 0.7084. This single-run result illustrates the search process; it does not establish robustness across independent runs or the causal benefit of diagnostic feedback.

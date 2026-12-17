@@ -1,0 +1,39 @@
+<design_rationale>
+- Add purpose-specific walk utility terms, complementing existing purpose interactions for cycle, PT, and car.
+- This permits purpose to shift walking relative to the reference alternative; the omitted NHBO category keeps the specification nonredundant. Benefit is a hypothesis and may depend on sample support.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE
+)<design_rationale>
+- Add purpose-specific utility terms for walking, complementing the existing purpose interactions for cycle, PT, and car.
+- This allows purpose to shift walking utility relative to the walk reference baseline; the omitted NHBO category avoids redundant indicators. Benefit is a hypothesis and depends on sample support.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+=======
+    "age_cycle",
+    "age_pt",
+    "purpose_B_walk",
+    "purpose_HBE_walk",
+    "purpose_HBO_walk",
+    "purpose_HBW_walk",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for j, key in enumerate(purpose_keys):
+            value = number(row, key)
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+=======
+        for j, key in enumerate(purpose_keys):
+            value = number(row, key)
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+            out[i, 0, 39 + j] = value
+>>>>>>> REPLACE

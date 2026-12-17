@@ -1,0 +1,34 @@
+<design_rationale>
+- Retain the established mode-specific time, cost, and preference terms; add interpretable transit components for rail, bus, waiting, and transfer walking time.
+- Their PT-specific features may capture service-quality differences missed by aggregate PT time, though correlation with total time could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+    "pt_transfer_walk_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 38] = -number(row, "pt_rail_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_bus_time_min") / 60.0
+        out[i, 2, 40] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 41] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

@@ -1,0 +1,21 @@
+<design_rationale>
+- Add a shared nonlinear time term that lets time disutility vary with journey duration, while retaining existing linear time and demographic effects.
+- This is a compact, interpretable extension; validation benefit is a hypothesis, and the squared term may add little if time effects are already linear.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+=======
+    "age_cycle",
+    "age_pt",
+    "travel_time_hours_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 39] = hours * hours
+>>>>>>> REPLACE

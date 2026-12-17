@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-11-12T23:05:27.760404-05:00",
+  "model": "gpt-6-luna",
+  "feedback": "diagnostic",
+  "iterations": 3,
+  "initial_from": "/home/mode_choice/projects/cse595-evolve/mode_choice/results/simple_start_v4_01",
+  "config": "/home/mode_choice/projects/cse595-evolve/mode_choice/luna_subscription_long.yaml",
+  "command": [
+    "/home/mode_choice/.venvs/cse595-evolve/bin/python",
+    "-m",
+    "evolve_harness",
+    "--problem",
+    "mode_choice.lpmc_problem.problem:PROBLEM",
+    "--output",
+    "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/20261112_230527_luna_diag_n003_620702",
+    "--llm-config",
+    "/home/mode_choice/projects/cse595-evolve/mode_choice/luna_subscription_long.yaml",
+    "--initial-from",
+    "/home/mode_choice/projects/cse595-evolve/mode_choice/results/simple_start_v4_01",
+    "--lpmc-feedback",
+    "diagnostic",
+    "--iterations",
+    "3",
+    "--run"
+  ],
+  "state": "launcher_exited",
+  "ended_at": "2026-11-12T23:05:28.504809-05:00",
+  "exit_code": 1
+}

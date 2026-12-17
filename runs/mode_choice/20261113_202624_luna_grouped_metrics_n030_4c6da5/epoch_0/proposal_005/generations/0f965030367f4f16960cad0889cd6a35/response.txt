@@ -1,0 +1,48 @@
+<design_rationale>
+- Keep the existing constants and mode-specific linear time effects; add a shared `log1p` time term across alternatives.
+- This allows diminishing marginal time disutility while retaining an interpretable common curvature effect. Its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_deviation",
+]
+=======
+    "car_time_deviation",
+    "log_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+    return x
+=======
+    # Mode-specific deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+>>>>>>> REPLACE

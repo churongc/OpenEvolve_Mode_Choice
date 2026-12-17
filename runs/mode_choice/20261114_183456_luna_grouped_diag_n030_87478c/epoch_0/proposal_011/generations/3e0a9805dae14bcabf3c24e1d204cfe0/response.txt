@@ -1,0 +1,47 @@
+<design_rationale>
+- Keep mode-specific time sensitivities, PT rail refinement, and the three reference-coded constants.
+- Add interpretable PT access, waiting, and interchange refinements: these may capture differences in disutility beyond total PT time, though their predictive value is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+    "pt_rail_time_hours",
+]
+=======
+    "beta_cost_car",
+    "pt_rail_time_hours",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Rail time refines the PT total-time effect.
+    x[:, 2, 9] = [
+        float(row["pt_rail_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+=======
+    # PT components refine total time sensitivity.
+    x[:, 2, 9] = [
+        float(row["pt_rail_time_min"]) / 60.0
+        for row in rows
+    ]
+    x[:, 2, 10] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+    x[:, 2, 11] = [
+        float(row["pt_waiting_time_min"]) / 60.0
+        for row in rows
+    ]
+    x[:, 2, 12] = [
+        float(row["pt_n_interchanges"])
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

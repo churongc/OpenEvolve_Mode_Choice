@@ -1,0 +1,29 @@
+<design_rationale>
+- Replace two weaker terms with PT-specific waiting-time and interchange disutilities, keeping the feature count unchanged.
+- These may capture burdens not reflected by total PT time; their value is a validation-dependent hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "cycle_distance_tens",
+=======
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    "age_car",
+=======
+    "pt_interchanges",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 1, 11] = -distance
+=======
+        out[i, 1, 11] = -distance
+        out[i, 2, 11] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 2, 31] = -number(row, "pt_n_interchanges")
+>>>>>>> REPLACE

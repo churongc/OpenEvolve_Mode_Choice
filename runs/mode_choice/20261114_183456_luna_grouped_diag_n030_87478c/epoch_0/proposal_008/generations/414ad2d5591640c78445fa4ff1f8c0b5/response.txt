@@ -1,0 +1,34 @@
+<design_rationale>
+- Retain the existing time, cost, PT-component, and reference-coded constant terms.
+- Add car-specific license and household car-ownership indicators, which may capture strong differences in car availability beyond travel attributes.
+- Treat ownership as categories rather than a numeric vehicle count; benefits are a hypothesis and these terms may still overlap with car preference.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_pt_wait_hour",
+]
+=======
+    "beta_pt_wait_hour",
+    "car_license",
+    "car_ownership_any",
+    "car_ownership_two_plus",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 9] = float(row["pt_waiting_time_min"]) / 60.0
+
+    return x
+=======
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 9] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 10] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 11] = float(ownership >= 1)
+        x[i, 3, 12] = float(ownership >= 2)
+
+    return x
+>>>>>>> REPLACE

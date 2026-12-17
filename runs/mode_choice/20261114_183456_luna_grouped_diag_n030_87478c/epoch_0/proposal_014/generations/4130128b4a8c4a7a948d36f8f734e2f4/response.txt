@@ -1,0 +1,31 @@
+<design_rationale>
+- Correct the shifted feature assignments: PT/car costs currently overwrite the log-time column, and subsequent terms land under the wrong names.
+- Preserve the existing 14-feature structure, with shared cost sensitivity for PT and car and alternative-specific zeros where appropriate.
+- This should make the declared interpretable features match the fitted design; predictive benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    for alternative, mode in ((2, "pt"), (3, "car")):
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 9] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 10] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 11] = float(ownership >= 1)
+        x[i, 3, 12] = float(ownership >= 2)
+=======
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["cost_pt"])
+        x[i, 3, 8] = float(row["cost_car"])
+        x[i, 2, 9] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 12] = float(ownership >= 1)
+        x[i, 3, 13] = float(ownership >= 2)
+>>>>>>> REPLACE

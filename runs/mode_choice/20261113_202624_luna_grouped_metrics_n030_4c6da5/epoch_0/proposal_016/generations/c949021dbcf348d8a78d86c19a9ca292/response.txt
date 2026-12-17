@@ -1,0 +1,90 @@
+<design_rationale>
+- Replace two license interactions with PT rail- and bus-time components, which can capture different sensitivities to transit stages.
+- Keep the existing shared and mode-specific time terms; remove the unused zero column and correct feature names to match their actual assignments.
+- This adds a modest, interpretable PT composition effect; correlated PT time measures may limit identification or validation benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "car_time_squared",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+    "cycle_time_squared",
+    "pt_time_squared",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "time_per_hour",
+    "cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "pt_rail_time",
+    "pt_bus_time",
+    "cycle_time_squared",
+    "pt_time_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+=======
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # License may affect the relative appeal of transit and cycling.
+    x[:, 2, 22] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 1, 23] = [
+        float(row["driving_license"]) for row in rows
+    ]
+=======
+    # PT in-vehicle stages may have different time sensitivities.
+    x[:, 2, 22] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 23] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+>>>>>>> REPLACE

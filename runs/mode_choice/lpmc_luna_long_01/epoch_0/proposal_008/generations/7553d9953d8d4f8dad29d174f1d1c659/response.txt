@@ -1,0 +1,17 @@
+<design_rationale>
+- Replace the weak linear age–car interaction with a PT-specific weekend indicator derived from day of week.
+- This allows PT utility to differ on weekends without adding a redundant alternative-wide term; benefit is a hypothesis and depends on day coding.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+=======
+    "pt_weekend",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        day = number(row, "day_of_week")
+        out[i, 2, 31] = float(day in (6.0, 7.0))
+>>>>>>> REPLACE

@@ -1,0 +1,57 @@
+<design_rationale>
+- Add an interpretable shared squared travel-time feature alongside linear mode-specific time.
+- This permits curvature in time disutility with one coefficient across modes; correlated time features may limit benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+]
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+
+        # Cost disutility for the modes with reported costs.
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+
+        # Cost disutility for the modes with reported costs.
+>>>>>>> REPLACE
+                                                            
+<|fim_suffix|> 
+ 
+<design_rationale>
+- Add a shared squared travel-time feature alongside the existing mode-specific linear terms.
+- This allows nonlinear time sensitivity with one interpretable coefficient; correlation with linear time may limit benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+]
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+
+        # Cost disutility for the modes with reported costs.
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+
+        # Cost disutility for the modes with reported costs.
+>>>>>>> REPLACE

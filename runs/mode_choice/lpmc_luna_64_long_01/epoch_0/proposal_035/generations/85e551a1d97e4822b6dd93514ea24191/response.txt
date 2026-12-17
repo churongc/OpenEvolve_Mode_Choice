@@ -1,0 +1,36 @@
+<design_rationale>
+- Replace the shared quadratic-time term with alternative-specific distance effects for PT and car.
+- Trip distance may influence mode utility beyond reported travel time; the existing distance terms cover only walk and cycle. Whether the added terms help validation is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "pt_distance_tens",
+    "car_distance_tens",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+        out[i, 2, 37] = -distance
+        out[i, 3, 38] = -distance
+>>>>>>> REPLACE

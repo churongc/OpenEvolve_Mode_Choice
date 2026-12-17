@@ -1,0 +1,81 @@
+<design_rationale>
+- Restore the intended feature assignments: the current code overwrites squared log-time with costs and shifts later terms into mismatched columns.
+- Use a shared PT/car cost coefficient and distinct alternative-specific PT access and waiting effects; retain the interpretable time and car-access terms.
+- This corrects the model specification without adding parameters; predictive benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+```python
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_time_squared_log",
+    "beta_cost_pt_car",
+    "beta_pt_access_hour",
+    "beta_pt_wait_hour",
+    "car_license",
+    "car_ownership_any",
+    "car_ownership_two_plus",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_time_log",
+    "beta_cost_pt_car",
+    "beta_pt_access_hour",
+    "beta_pt_wait_hour",
+    "car_license",
+    "car_ownership_any",
+    "car_ownership_two_plus",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+=======
+    k = len(FEATURE_NAMES)
+    x = np.zeros((n, 4, k), dtype=float)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours) ** 2
+
+    for alternative, mode in ((2, "pt"), (3, "car")):
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 9] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 10] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 11] = float(ownership >= 1)
+        x[i, 3, 12] = float(ownership >= 2)
+=======
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours)
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["cost_pt"])
+        x[i, 3, 8] = float(row["cost_car"])
+        x[i, 2, 9] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 12] = float(ownership >= 1)
+        x[i, 3, 13] = float(ownership >= 2)
+>>>>>>> REPLACE

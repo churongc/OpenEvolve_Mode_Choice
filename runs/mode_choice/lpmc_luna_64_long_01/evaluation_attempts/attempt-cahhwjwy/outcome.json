@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-cahhwjwy",
+  "status": "complete",
+  "finished_at": "2026-11-11T23:21:04.535060+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5663122104788864,
+      "feature_count": 39.0
+    },
+    "details": {
+      "evaluation": "e4aa6aa36a3a9e9f-760317bd389549bba782dcdd7a00dc8f"
+    }
+  }
+}

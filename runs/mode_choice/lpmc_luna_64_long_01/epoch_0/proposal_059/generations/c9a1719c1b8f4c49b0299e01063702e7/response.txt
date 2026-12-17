@@ -1,0 +1,30 @@
+<design_rationale>
+- Add a transit-specific travel-time decomposition alongside total PT time, so the model can distinguish access, waiting, and interchange burden from in-vehicle time.
+- These components may improve transit utility fit, but correlated time features could make coefficients less stable.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+    "pt_waiting_time_hours",
+    "pt_transfer_walk_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 38] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

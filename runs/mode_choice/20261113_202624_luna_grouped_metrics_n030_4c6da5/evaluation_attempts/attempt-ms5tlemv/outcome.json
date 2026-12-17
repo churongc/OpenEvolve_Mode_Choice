@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-ms5tlemv",
+  "status": "complete",
+  "finished_at": "2026-11-14T01:33:31.950295+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5647962134061442,
+      "feature_count": 22.0
+    },
+    "details": {
+      "evaluation": "547f60247deffc20-8004fe6a70a74198a1e560212cf1f479",
+      "feedback": "Validation NLL=0.708231; accuracy=0.7258; reference NLL=0.919124; train NLL=0.722368.\nColumns=22; effective rank=21; zero/common indices=[12]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=9.09e-15.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<design_rationale>
+- Add PT-specific waiting and transfer-walking time penalties alongside total PT time.
+- These components may capture differences in perceived burden beyond aggregate travel time; their overlap with total time may limit the benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+]
+=======
+    "age_cycle",
+    "age_pt",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 39] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 40] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

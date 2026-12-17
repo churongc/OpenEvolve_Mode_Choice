@@ -1,0 +1,27 @@
+{
+  "manifest_sha256": "2a066b525056e2712de2bc70ae48805ecc076900323fd08ab67f972d18af3692",
+  "manifest_file": "manifest.json",
+  "completed_proposals": 8,
+  "validation_seed": 51,
+  "evaluation_context": {
+    "seeds": [
+      51
+    ],
+    "sample_index": 9,
+    "proposal_index": 9,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "2a066b525056e2712de2bc70ae48805ecc076900323fd08ab67f972d18af3692"
+  },
+  "program_order": [
+    "61819fa5-d99c-458e-aeaa-6c5e1d7df85a",
+    "27c885a3-ac7f-4ff8-b12b-cbb3eb47d5a3"
+  ],
+  "files": {
+    "database/metadata.json": "5e664495e7c120152fed96f964c1e08c232d75c4072a63667b4066bf5600444f",
+    "database/programs/27c885a3-ac7f-4ff8-b12b-cbb3eb47d5a3.json": "cbaf72797c7213090ab7497f52e11b3671ca4e8d1ffcd155ab54b35b998ab88e",
+    "database/programs/61819fa5-d99c-458e-aeaa-6c5e1d7df85a.json": "c24e4dd802ee7daab7c8398a1b88ebfc1dc5db0ce8de5578f8e7864299498d83",
+    "initial_policy.py": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+    "shortlist/f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c.py": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c"
+  }
+}

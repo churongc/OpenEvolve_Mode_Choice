@@ -1,0 +1,24 @@
+<design_rationale>
+- Add a single PT-specific total-time term while retaining the existing PT component terms.
+- Total time may capture overall PT disutility; its added coefficient could be redundant with the component coefficients, so validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Petrol_car",
+    "pt_total_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # PT components can have distinct time disutilities.
+        for col, key in enumerate(
+=======
+        # Overall PT time may capture disutility beyond individual components.
+        out[i, 2, 40] = -number(row, "time_pt_min") / 60.0
+
+        # PT components can have distinct time disutilities.
+        for col, key in enumerate(
+>>>>>>> REPLACE

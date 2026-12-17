@@ -1,0 +1,124 @@
+<design_rationale>
+- Keep the established constants, shared time/cost effects, and traveler terms, while removing columns that are overwritten or assigned to the wrong meaning.
+- Use a shared quadratic time term to allow diminishing time disutility across modes; this adds flexibility, though its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+=======
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "pt_rail_time",
+    "pt_bus_time",
+    "pt_transfer_walk",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # A modest curvature basis lets the car time penalty flatten on long trips.
+    x[:, 3, 11] = [
+        (float(row["time_car_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # PT time composition: distinguish in-vehicle rail/bus and transfer walking.
+    x[:, 2, 12] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 13] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 14] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0 for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 15] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+
+    # Household car access and license are alternative-specific utility shifts.
+    x[:, 3, 13] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, 14] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, 15] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+=======
+    # Shared curvature allows time disutility to flatten on longer journeys.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            (float(row[f"time_{mode}_min"]) / 60.0) ** 2
+            for row in rows
+        ]
+
+    # PT in-vehicle rail and bus stages may have distinct time sensitivities.
+    x[:, 2, 22] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 23] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 24] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+
+    # Household car access and license are alternative-specific utility shifts.
+    x[:, 3, 13] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, 14] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, 15] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+>>>>>>> REPLACE

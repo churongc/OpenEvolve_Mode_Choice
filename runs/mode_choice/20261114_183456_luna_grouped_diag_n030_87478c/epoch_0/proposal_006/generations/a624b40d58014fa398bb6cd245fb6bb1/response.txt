@@ -1,0 +1,69 @@
+<design_rationale>
+- Keep the three reference-coded alternative constants and mode-specific linear times, while replacing the unsupported shared log-time curvature with interpretable PT components.
+- Add shared cost sensitivity only for PT and car, since walk/cycle cost fields are placeholders; separate PT access and waiting may capture differences beyond total travel time.
+- These additions may improve fit if the components carry distinct information, but can be redundant with total PT time and are subject to training-only rank checks.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+    "beta_log_time",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost_pt_car",
+    "beta_pt_access_hour",
+    "beta_pt_wait_hour",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific linear time effects, shared log-time curvature, and cost.
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+        x[:, alternative, 8] = np.log1p(np.maximum(hours, 0.0))
+
+    return x
+=======
+    # Mode-specific linear time effects; placeholder walk/cycle costs are omitted.
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+
+    for alternative, mode in ((2, "pt"), (3, "car")):
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 9] = float(row["pt_waiting_time_min"]) / 60.0
+
+    return x
+>>>>>>> REPLACE

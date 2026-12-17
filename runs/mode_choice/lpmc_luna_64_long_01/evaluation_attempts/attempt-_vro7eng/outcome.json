@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-_vro7eng",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:57:19.757591+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0
+    },
+    "details": {
+      "evaluation": "1e563071bd1f8896-360abda2b8b54294ae7e4f3a98e9ed39"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<design_rationale>
+- Replace walk/cycle distance and start-time/age terms with PT-specific time components.
+- The components may capture differing effects of access, rail, bus, and waiting time beyond aggregate PT time; this may also introduce collinearity with total time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "walk_distance_tens",
+    "cycle_distance_tens",
+=======
+    "pt_access_time_hours",
+    "pt_rail_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    "start_time_pt",
+    "start_time_car",
+    "age_car",
+=======
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # Distance terms allow distance effects beyond reported travel time.
+        distance = number(row, "distance") / 10.0
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+
+=======
+        # PT time components allow differentiated effects beyond total time.
+        for col, key in (
+            (10, "pt_access_time_min"),
+            (11, "pt_rail_time_min"),
+            (30, "pt_bus_time_min"),
+            (31, "pt_waiting_time_min"),
+        ):
+            out[i, 2, col] = -number(row, key) / 60.0
+
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 2, 29] = number(row, "start_time_linear")
+>>>>>>> REPLACE

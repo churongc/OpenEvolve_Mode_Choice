@@ -1,0 +1,16 @@
+<design_rationale>
+- Retain the converged mode-specific linear time and cost structure, and replace the shared squared-log time term with a simpler diminishing-time feature.
+- A shared concave transform may capture nonlinear time sensitivity without separate curvature coefficients; its benefit is uncertain and should be checked against validation stability.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_time_squared_log",
+=======
+    "beta_time_log",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 7] = np.log1p(hours) ** 2
+=======
+        x[:, alternative, 7] = np.log1p(hours)
+>>>>>>> REPLACE

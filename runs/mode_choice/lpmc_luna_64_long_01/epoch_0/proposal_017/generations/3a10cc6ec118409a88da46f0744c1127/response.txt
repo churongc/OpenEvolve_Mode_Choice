@@ -1,0 +1,35 @@
+<design_rationale>
+- Add car-specific fuel-type indicators and age effects for cycle and PT, keeping Average fuel and walk as reference categories.
+- These interpretable interactions may capture preference differences not explained by the existing mode constants and demographics; added coefficients could also increase estimation noise.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_car",
+    "age_car",
+]
+=======
+    "start_time_car",
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+>>>>>>> REPLACE

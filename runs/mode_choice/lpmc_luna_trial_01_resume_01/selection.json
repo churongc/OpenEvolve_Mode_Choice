@@ -1,0 +1,20 @@
+{
+  "kind": "candidate",
+  "code_sha256": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+  "combined_score": 0.5606961239693918,
+  "reference_label": "linear_shared_time_cost",
+  "candidates": [
+    {
+      "code_sha256": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+      "combined_score": 0.5606961239693918,
+      "feature_count": 32.0,
+      "valid": true,
+      "evaluation": "f11ce746ae2093be-21201011f1934bb0addb97767ee576b6",
+      "evaluation_attempt": "attempt-b6rm69od"
+    }
+  ],
+  "manifest_sha256": "65edbd4c9d0addf726a8d8975a0192b9b8c966acadad8b2001109c49b4be19b2",
+  "manifest_file": "manifest.json",
+  "outer_evaluated": false,
+  "final_selection": "native"
+}

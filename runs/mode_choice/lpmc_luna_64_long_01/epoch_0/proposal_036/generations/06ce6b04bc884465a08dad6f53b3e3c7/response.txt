@@ -1,0 +1,26 @@
+<design_rationale>
+- Add age-specific cycle and public-transport utility terms, retaining the existing car-age term.
+- Age may shift preferences across modes beyond its effect on car utility; these shared-coefficient terms let the model estimate those shifts independently.
+- Effects are hypotheses and may be limited if age is weakly predictive.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "age_cycle",
+    "age_pt",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+>>>>>>> REPLACE

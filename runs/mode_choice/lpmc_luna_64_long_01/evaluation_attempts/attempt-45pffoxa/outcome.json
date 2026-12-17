@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-45pffoxa",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:31:51.402482+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5652206874373835,
+      "feature_count": 35.0
+    },
+    "details": {
+      "evaluation": "6a1b5a15752a6383-b10d12d919ac4447bcfa5dad2ea21e0d"
+    }
+  }
+}

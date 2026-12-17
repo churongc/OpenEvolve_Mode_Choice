@@ -1,0 +1,20 @@
+{
+  "attempt_id": "attempt-rqdy_uan",
+  "phase": "proposal",
+  "started_at": "2026-11-11T23:08:25.894532+00:00",
+  "code_sha256": "7e0528b5febcd82deb98052f069c04594f3710d1736d022e76be1a3e4a3f7632",
+  "source_redacted": false,
+  "context": {
+    "seeds": [
+      121
+    ],
+    "sample_index": 79,
+    "proposal_index": 79,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5",
+    "infrastructure_attempt": 1,
+    "infrastructure_max_attempts": 3,
+    "retry_of": null
+  }
+}

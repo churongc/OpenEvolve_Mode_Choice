@@ -1,0 +1,8 @@
+<design_rationale>
+- Add alternative-specific PT service components for rail, bus, waiting, and transfer walking time alongside total PT time.
+- These interpretable terms may capture distinct perceived time burdens; their benefit is uncertain and could be limited by correlation with total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

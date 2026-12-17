@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-11T22:24:14.715021+00:00",
+  "scope": "recorded_api_attempts_only",
+  "cost_source": "provider_reported_usage_cost",
+  "currency": "USD",
+  "api_attempts": 9,
+  "statuses": {
+    "pending": 0,
+    "response": 9,
+    "error": 0,
+    "timeout": 0,
+    "cancelled": 0
+  },
+  "accounting_units": 9,
+  "duplicate_generation_records": 0,
+  "units_with_unknown_or_conflicting_cost": 9,
+  "conflicting_cost_units": 0,
+  "cost_status": "partial",
+  "reported_cost_usd": 0.0,
+  "cost_usd": null,
+  "prompt_cache": {
+    "cached_tokens": {
+      "reported_tokens": 1792,
+      "tokens": 1792,
+      "unknown_or_conflicting_units": 0,
+      "conflicting_units": 0
+    },
+    "cache_write_tokens": {
+      "reported_tokens": 0,
+      "tokens": null,
+      "unknown_or_conflicting_units": 9,
+      "conflicting_units": 0
+    }
+  },
+  "notes": "Missing/timeout/cancelled/pending charges remain unknown, not zero. No local compute costs or price estimates."
+}

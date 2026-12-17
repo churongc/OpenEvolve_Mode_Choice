@@ -1,0 +1,20 @@
+<design_rationale>
+- Keep the well-performing core time, cost, PT, and car-availability terms; remove the interchange term as a focused simplification.
+- Interchanges may overlap with PT time components, and historical variants report similar fitness without this column. Benefit is a simpler model; validation differences are not paired evidence.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_ownership_two_plus",
+    "pt_interchanges",
+]
+=======
+    "car_ownership_two_plus",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[i, 2, 14] = float(row["pt_n_interchanges"])
+        x[i, 3, 11] = float(row["driving_license"])
+=======
+        x[i, 3, 11] = float(row["driving_license"])
+>>>>>>> REPLACE

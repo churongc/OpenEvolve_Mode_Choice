@@ -1,0 +1,63 @@
+<design_rationale>
+- Replace the duplicate interchange burden term with a shared quadratic travel-time feature across modes.
+- This adds curvature to time sensitivity while avoiding a perfectly redundant PT interchange column; predictive benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+=======
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "travel_time_hours_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 38] = hours * hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+=======
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE
+ુલ
+<design_rationale>
+- Replace the duplicate interchange burden term with a shared quadratic travel-time feature across modes.
+- This adds curvature to time sensitivity while avoiding a redundant PT interchange column; predictive benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+=======
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "travel_time_hours_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 38] = hours * hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+=======
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

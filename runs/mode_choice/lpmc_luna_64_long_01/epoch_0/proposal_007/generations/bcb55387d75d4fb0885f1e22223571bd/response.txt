@@ -1,0 +1,28 @@
+<design_rationale>
+- Add car-utility interactions for Diesel, Hybrid, and Petrol, leaving Average as the omitted fuel-type reference.
+- These interpretable terms may capture fuel-related differences in car choice; their validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 36] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 36] = number(row, "age") / 100.0
+        out[i, 3, 37] = number(row, "fueltype_Diesel")
+        out[i, 3, 38] = number(row, "fueltype_Hybrid")
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

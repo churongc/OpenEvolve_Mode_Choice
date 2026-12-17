@@ -1,0 +1,53 @@
+% Requires \usepackage{amsmath,amssymb,booktabs,graphicx}.
+% Times are hours, costs GBP. Coefficients refitted on train + validation.
+\begin{align}
+V_{walk} &= -1.0695t_{walk}-12.1849\ln(1+t_{walk}) \\
+V_{cycle} &= -5.3417+2.5151t_{cycle}-12.1849\ln(1+t_{cycle}) \\
+V_{PT} &= -2.5399+4.7875t_{PT}-12.1849\ln(1+t_{PT}) \notag\\
+&\quad -0.1499c_{PT}-1.9217a-3.0762w \\
+V_{car} &= -5.2419+2.0292t_{car}-12.1849\ln(1+t_{car}) \notag\\
+&\quad -0.1499c_{car}+0.8483L+2.4562\mathbf1(O\geq1)+0.6366\mathbf1(O\geq2) \\
+\end{align}
+Here $t_j$, $a$ and $w$ are total mode time, PT access time and PT waiting time in hours;
+$c_j$ is cost in GBP; $L$ is the license indicator; $O$ is the recorded ordinal household
+car-ownership category. $ASC_{walk}=0$ and $P_j=\exp(V_j)/\sum_k\exp(V_k)$.
+The PT total already includes access/waiting; their extra terms represent additional penalties.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lr}
+\toprule
+Term & Coefficient \\
+\midrule
+$ASC_{cycle}$ & -5.3417 \\
+$ASC_{PT}$ & -2.5399 \\
+$ASC_{car}$ & -5.2419 \\
+$\beta_{t,walk}$ & -1.0695 \\
+$\beta_{t,cycle}$ & 2.5151 \\
+$\beta_{t,PT}$ & 4.7875 \\
+$\beta_{t,car}$ & 2.0292 \\
+$\beta_{\log}$ & -12.1849 \\
+$\beta_c$ & -0.1499 \\
+$\beta_a$ & -1.9217 \\
+$\beta_w$ & -3.0762 \\
+$\beta_L$ & 0.8483 \\
+$\beta_{O\geq1}$ & 2.4562 \\
+$\beta_{O\geq2}$ & 0.6366 \\
+\bottomrule
+\end{tabular}
+\caption{Final coefficients refitted on training plus validation data.
+No standard errors or significance tests are reported.}
+\label{tab:final-coefficients}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{final_time_effects.pdf}
+\caption{Time contributions to the final selected utilities, with other attributes fixed.
+Shading marks development-data predictor percentiles 5--95. For PT, access and waiting
+times are fixed while in-vehicle duration and total time change together.
+The plotted ranges use development data only. Panels have different scales.}
+\label{fig:final-time-effects}
+\end{figure}
+
+The combined linear and log-time effect has derivative $\partial V_j/\partial t_j=\beta_{t,j}+\beta_{\log}/(1+t_j)$. For PT, holding access and waiting fixed, the derivative becomes positive above 92.7 minutes. This region covers 0.49\% of development rows when their PT alternative times are considered, regardless of chosen mode. Thus, improved predictive performance does not establish global behavioral monotonicity. These are conditional model sensitivities, not causal estimates.

@@ -1,0 +1,127 @@
+{
+  "code_sha256": "c6a87ddf78952948c17a58b48b6a73eb6aef386227fd90ccd84066b65aa1ee81",
+  "seeds": [
+    54
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "car_time_squared",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle"
+  ],
+  "parameters": [
+    -5.038100687565113,
+    -2.0475553230258177,
+    -3.91673418447269,
+    -9.848339093760632,
+    -0.15653442529658065,
+    7.07358909505231,
+    6.044202194630201,
+    2.788010348439625,
+    -2.333782021293963,
+    -3.657329326934673,
+    0.07103710106839874,
+    0.9707469803824159,
+    -0.3188720183334815,
+    0.7838323903841257,
+    1.1465732317592647,
+    -0.34954291414893923,
+    -0.9457266145872445,
+    0.04559685679954763,
+    -0.1570297369343071,
+    -0.7603797806282983,
+    0.05149002407074662,
+    -0.1325245955184165,
+    -0.356418340080278,
+    0.6902751622351091,
+    0.0
+  ],
+  "iterations": 10,
+  "fit": {
+    "solver_version": "qr_newton_lbfgs_v4",
+    "declared_features": 25,
+    "zero_or_common_columns": [
+      24
+    ],
+    "dependent_columns": [],
+    "effective_rank": 24,
+    "gradient_tolerance": 1e-06,
+    "attempts": [
+      {
+        "method": "damped_newton",
+        "stop_reason": "gradient_tolerance",
+        "iterations": 10,
+        "gradient_inf_norm": 2.666687490337403e-07
+      }
+    ],
+    "iterations": 10,
+    "train_mean_nll": 0.7189945126627992,
+    "gradient_inf_norm": 3.088219220178951e-15,
+    "elapsed_seconds": 1.107175199998892,
+    "stability": {
+      "status": "no_warning_detected",
+      "warnings": [],
+      "refinement_steps": 2,
+      "stop_reason": "tight_gradient",
+      "coordinate_system": "training_QR_coordinates",
+      "parameter_relative_change": 7.333951754046155e-05,
+      "max_training_probability_change": 0.0009814974533034482,
+      "training_nll_reduction": 9.566702985353004e-11,
+      "min_hessian_eigenvalue": 0.0002590255240396876,
+      "max_hessian_eigenvalue": 0.2718506324765409,
+      "interpretation": "Heuristic stability diagnostics; finite-MLE existence not certified"
+    },
+    "numerical_converged": true,
+    "fit_status": "numerically_converged_no_warning",
+    "converged": true
+  },
+  "behavior_diagnostics": {
+    "status": "disabled"
+  },
+  "feedback": "Validation NLL=0.703345; accuracy=0.7277; reference NLL=0.919124; train NLL=0.718995.\nColumns=25; effective rank=24; zero/common indices=[24]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=3.09e-15.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.",
+  "feedback_mode": "metrics",
+  "data_identity": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af"
+  },
+  "training_prediction_fingerprint": "a2fe26f4c1fbf3c5300250f1cbe5f3ee559901320525b775db1df4be7dfd5062",
+  "fingerprint_rule": "SHA256 of training probabilities rounded to 8 decimals; equality on these rows only",
+  "train": {
+    "n": 43723,
+    "mean_nll": 0.7189945126627992,
+    "accuracy": 0.718980856757313
+  },
+  "validation": {
+    "n": 11043,
+    "mean_nll": 0.7033452437918806,
+    "accuracy": 0.7277008059404148
+  },
+  "reference_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "combined_score": 0.5664971092039152
+}

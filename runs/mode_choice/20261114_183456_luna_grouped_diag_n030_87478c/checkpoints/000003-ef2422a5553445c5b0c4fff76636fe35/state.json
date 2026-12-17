@@ -1,0 +1,31 @@
+{
+  "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89",
+  "manifest_file": "manifest.json",
+  "completed_proposals": 3,
+  "validation_seed": 46,
+  "evaluation_context": {
+    "seeds": [
+      46
+    ],
+    "sample_index": 4,
+    "proposal_index": 4,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89"
+  },
+  "program_order": [
+    "798de846-8713-4167-8228-a64577838f03",
+    "1ed64c92-4896-404a-af32-8d44d90186d8",
+    "337764d5-9395-477e-8b11-942a55f113a8",
+    "76fa85a0-7d01-44c4-82e5-bd68cf02552e"
+  ],
+  "files": {
+    "database/metadata.json": "a04e612f88d6f770f97a03cdb97275111124cb38295b483096a57812f183907a",
+    "database/programs/1ed64c92-4896-404a-af32-8d44d90186d8.json": "29a26c7a61c326044c8cf500c5145c055ad648fed46d1ba98c233076994679ba",
+    "database/programs/337764d5-9395-477e-8b11-942a55f113a8.json": "3b0329565852147aedeee23f5feabdf2a05f9d20af2ddbd35b4a1eaf2b496373",
+    "database/programs/76fa85a0-7d01-44c4-82e5-bd68cf02552e.json": "2461fb8a6cc53e70d30bde1a95dab151ced8f6e6ed07400497a10b56d37cab7b",
+    "database/programs/798de846-8713-4167-8228-a64577838f03.json": "3e1fe942266a2aef984a5486b63d3554cc07ec601d61d144a5b42a576a15fa15",
+    "initial_policy.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e",
+    "shortlist/4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-hxd_avzf",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:43:37.924551+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5661437388152419,
+      "feature_count": 37.0
+    },
+    "details": {
+      "evaluation": "19a292f0ba69187e-b79afbe6541046afbfb250cf5219baf4"
+    }
+  }
+}

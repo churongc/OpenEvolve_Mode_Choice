@@ -1,0 +1,17 @@
+{
+  "id": "fcd47467-c506-45ae-b0a8-9d5575139121",
+  "generation": 2,
+  "iteration": 4,
+  "timestamp": 1794436139.3766618,
+  "parent_id": "b16e8047-8171-497c-ac56-3c632d0456ed",
+  "metrics": {
+    "combined_score": 0.5654343184869179,
+    "feature_count": 39.0,
+    "fitness_epoch": 4,
+    "fitness_is_stale": 0.0,
+    "evaluation_iteration": 4,
+    "valid": 1.0
+  },
+  "language": "python",
+  "saved_at": 1794436450.8295746
+}

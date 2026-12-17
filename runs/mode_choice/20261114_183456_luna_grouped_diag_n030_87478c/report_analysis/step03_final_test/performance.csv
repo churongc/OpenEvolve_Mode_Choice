@@ -1,0 +1,5 @@
+﻿stage,model,fitted_on,evaluation_rows,declared_features,mean_nll,accuracy_pct
+validation_search,Simple MNL,train,11043,5,0.9191243146008145,59.89314497871955
+validation_search,Selected model,train,11043,14,0.708417405995882,72.64330345014942
+test_final,Simple MNL,train_plus_validation,26320,5,0.9341084535555613,59.40349544072948
+test_final,Selected model,train_plus_validation,26320,14,0.7367938114813529,71.63753799392097

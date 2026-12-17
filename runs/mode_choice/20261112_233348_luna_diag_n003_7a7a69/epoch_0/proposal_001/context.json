@@ -1,0 +1,48 @@
+{
+  "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+  "settings": {
+    "lpmc_data": "/home/mode_choice/projects/cse595-evolve/mode_choice/data/lpmc_for_llm_mode.csv",
+    "lpmc_splits": "/home/mode_choice/projects/cse595-evolve/mode_choice/data/splits_grouped_v4.json",
+    "lpmc_feedback": "diagnostic"
+  },
+  "provenance": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af",
+    "numpy_version": "2.5.4",
+    "scipy_version": "1.18.1"
+  },
+  "execution_protocol": {
+    "max_features": 64,
+    "max_magnitude": 1000000.0,
+    "split": "fixed_partition",
+    "split_method": "household_grouped_preserve-test",
+    "preserve_source_test": true,
+    "mapping_sha256": "44ea724e6b3a441407f6a9342dd9e396e330df8a18920bebb71b0cbf1bd3817f",
+    "availability": "all_four",
+    "fit": "unregularized_mnl_train_only_qr_newton_lbfgs_v4",
+    "gradient_tolerance": 1e-06,
+    "rank_relative_tolerance": 1e-10,
+    "fit_seconds": 300,
+    "stability": "8_step_continuation_curvature_and_prediction_checks_advisory",
+    "feedback_mode": "diagnostic",
+    "behavior_probe": "training_only_p05_p95_tail_and_extrapolation_v4"
+  },
+  "seeds": [
+    43
+  ],
+  "evidence": "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/20261112_233348_luna_diag_n003_7a7a69/evidence",
+  "evaluation_context": {
+    "seeds": [
+      43
+    ],
+    "sample_index": 1,
+    "proposal_index": 1,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "a257e61a9dbf2d1ba67dc9fa9c0be4c7aad9cd0e896f7fba72964e1ecd613774"
+  },
+  "evaluation_attempts": "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/20261112_233348_luna_diag_n003_7a7a69/evaluation_attempts",
+  "fitness_epoch": 1,
+  "infrastructure_attempts": 3,
+  "feedback_max_bytes": 4000
+}

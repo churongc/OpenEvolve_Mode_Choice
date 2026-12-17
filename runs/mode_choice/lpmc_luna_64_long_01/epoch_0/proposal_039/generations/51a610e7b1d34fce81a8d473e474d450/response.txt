@@ -1,0 +1,25 @@
+<design_rationale>
+- Add a shared squared travel-time feature for all modes, complementing the existing linear time terms.
+- This allows nonlinear time sensitivity while keeping the feature common across alternatives; benefit is a hypothesis, not a guarantee.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+>>>>>>> REPLACE

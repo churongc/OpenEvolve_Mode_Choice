@@ -1,0 +1,8 @@
+<design_rationale>
+- Add shared time-sensitivity interactions with peak departure time for each mode, retaining the existing baseline time terms and alternative constants.
+- This allows time disutility to vary over the day; the extra flexibility may help if peak-period preferences differ, but could overfit.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

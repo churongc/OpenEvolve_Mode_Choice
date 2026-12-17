@@ -1,0 +1,100 @@
+<design_rationale>
+- Retain the stable three-ASC baseline and use only interpretable, mode-specific time slopes.
+- A shared time slope may miss different sensitivities for walk, cycle, transit, and car; partial flexibility could improve fit, though added slopes may be noisy.
+- Omit placeholder walk/cycle costs rather than fitting redundant zero columns.
+</design_rationale> 
+<design_rationale>
+- Keep three alternative constants and replace the shared time slope with one time slope per mode.
+- Retain a shared cost coefficient for the available PT and car costs; omit zero-filled walk and cycle costs.
+- Mode-specific time sensitivities may improve fit, but add parameters that could be noisy.
+</design_rationale>
+
+<<<<<<< SEARCH
+import numpy as np
+
+
+MODES = ["walk", "cycle", "pt", "car"]
+
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+]
+
+
+def build_features(rows):
+    """
+    Return an array with shape:
+    observations × alternatives × parameters.
+
+    Alternative order: walk, cycle, pt, car.
+    """
+    n = len(rows)
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+
+    # Alternative-specific constants; ASC_walk is fixed to zero.
+    x[:, 1, 0] = 1.0
+    x[:, 2, 1] = 1.0
+    x[:, 3, 2] = 1.0
+
+    # Shared time and cost coefficients.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 4] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    return x
+=======
+import numpy as np
+
+
+MODES = ["walk", "cycle", "pt", "car"]
+
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "time_walk_hours",
+    "time_cycle_hours",
+    "time_pt_hours",
+    "time_car_hours",
+    "cost_pt",
+    "cost_car",
+]
+
+
+def build_features(rows):
+    """
+    Return an array with shape:
+    observations × alternatives × parameters.
+
+    Alternative order: walk, cycle, pt, car.
+    """
+    n = len(rows)
+    columns = {name: i for i, name in enumerate(FEATURE_NAMES)}
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+
+    # Alternative-specific constants; ASC_walk is fixed to zero.
+    x[:, 1, columns["ASC_cycle"]] = 1.0
+    x[:, 2, columns["ASC_pt"]] = 1.0
+    x[:, 3, columns["ASC_car"]] = 1.0
+
+    # Mode-specific time slopes allow distinct sensitivities.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, columns[f"time_{mode}_hours"]] = [
+            float(row[f"time_{mode}_min"]) / 60.0 for row in rows
+        ]
+
+    # Monetary costs are available only for PT and car.
+    x[:, 2, columns["cost_pt"]] = [float(row["cost_pt"]) for row in rows]
+    x[:, 3, columns["cost_car"]] = [float(row["cost_car"]) for row in rows]
+
+    return x
+>>>>>>> REPLACE

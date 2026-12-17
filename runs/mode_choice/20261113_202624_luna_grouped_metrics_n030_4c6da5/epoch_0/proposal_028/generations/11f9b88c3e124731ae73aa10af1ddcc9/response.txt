@@ -1,0 +1,9 @@
+<design_rationale>
+- Retain the shared time and cost effects and alternative-specific constants; add a compact set of interpretable service, distance, and car-access terms.
+- Separate PT access, waiting, and interchange burdens, and model cycling distance and car availability as alternative-specific utility shifts. These may capture useful heterogeneity, but their validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+Original text copied exactly from the Current Program
+=======
+>>>>>>> REPLACE

@@ -1,0 +1,64 @@
+<design_rationale>
+- Retain the mode-specific linear time, cost, constants, and purpose effects, while replacing raw clock-time slopes with a few interpretable time-of-day terms.
+- Add bounded PT component times and license/ownership effects for cycle and PT; these may capture sensitivities the baseline misses, though validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_pt",
+    "start_time_car",
+    "age_car",
+=======
+    "start_time_pt",
+    "start_time_car",
+    "age_car",
+    "pt_access_hours",
+    "pt_rail_hours",
+    "pt_bus_hours",
+    "pt_wait_hours",
+    "pt_transfer_walk_hours",
+    "pt_interchanges",
+    "license_cycle",
+    "license_pt",
+    "ownership_cycle",
+    "ownership_pt",
+    "morning_pt",
+    "morning_car",
+    "evening_pt",
+    "evening_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+        # PT journey components share a common disutility coefficient.
+        for col, key in enumerate((
+            "pt_access_time_min",
+            "pt_rail_time_min",
+            "pt_bus_time_min",
+            "pt_waiting_time_min",
+            "pt_transfer_walking_time_min",
+        ), start=32):
+            out[i, 2, col] = -number(row, key) / 60.0
+        out[i, 2, 37] = -number(row, "pt_n_interchanges")
+        license_value = number(row, "driving_license")
+        ownership_value = number(row, "car_ownership")
+        out[i, 1, 38] = license_value
+        out[i, 2, 39] = license_value
+        out[i, 1, 40] = ownership_value
+        out[i, 2, 41] = ownership_value
+
+        # Piecewise clock periods allow distinct peak-period preferences.
+        clock = number(row, "start_time_linear") % 24.0
+        morning = max(0.0, 1.0 - abs(clock - 8.0) / 2.0)
+        evening = max(0.0, 1.0 - abs(clock - 17.0) / 2.0)
+        out[i, 2, 42] = morning
+        out[i, 3, 43] = morning
+        out[i, 2, 44] = evening
+        out[i, 3, 45] = evening
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

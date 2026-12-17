@@ -1,0 +1,20 @@
+<design_rationale>
+- Replace the cycle and PT age interactions with mode-specific squared-distance terms.
+- This lets walk and cycle utilities capture nonlinear distance suitability, beyond the existing linear distance effects; whether it helps validation is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+=======
+    "walk_distance_squared",
+    "cycle_distance_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+=======
+        out[i, 0, 37] = -(distance ** 2)
+        out[i, 1, 38] = -(distance ** 2)
+>>>>>>> REPLACE

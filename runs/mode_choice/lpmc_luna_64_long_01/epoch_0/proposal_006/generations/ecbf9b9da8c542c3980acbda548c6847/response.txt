@@ -1,0 +1,31 @@
+<design_rationale>
+- Add mode-specific distance effects for PT and car, alongside the existing walk and cycle terms.
+- Add PT access and waiting time as separate PT-only terms; these may capture differences in time sensitivity beyond total PT time.
+- These additions are hypotheses and may be limited by overlap with existing travel-time features.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_pt",
+    "pt_interchanges",
+]
+=======
+    "age_pt",
+    "pt_interchanges",
+    "pt_distance",
+    "car_distance",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+        out[i, 2, 39] = -distance
+        out[i, 3, 40] = -distance
+        out[i, 2, 41] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 42] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

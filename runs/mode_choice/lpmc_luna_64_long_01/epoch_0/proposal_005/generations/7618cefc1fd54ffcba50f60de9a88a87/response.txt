@@ -1,0 +1,24 @@
+<design_rationale>
+- Add car-utility interactions for Diesel, Hybrid, and Petrol fuel types, using Average as the omitted category.
+- These terms may capture systematic differences in car choice by fuel type; their benefit is uncertain and they add three fitted coefficients.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+>>>>>>> REPLACE

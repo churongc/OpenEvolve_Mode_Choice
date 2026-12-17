@@ -1,0 +1,89 @@
+<design_rationale>
+- Decompose PT travel time into access, rail, bus, waiting, and transfer-walking components, plus interchange count.
+- This lets the model estimate different disutilities for PT components; correlated components may make estimates noisier.
+- Replace the aggregate PT-time term rather than retaining a potentially redundant total.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_time_hours",
+=======
+    "pt_access_time_hours",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+    "pt_interchanges",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # Travel-time disutility, expressed in hours.
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        # Travel-time disutility, expressed in hours.
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+
+        # PT components can have distinct time disutilities.
+        for col, key in enumerate(
+            (
+                "pt_access_time_min",
+                "pt_rail_time_min",
+                "pt_bus_time_min",
+                "pt_waiting_time_min",
+                "pt_transfer_walking_time_min",
+            ),
+            start=5,
+        ):
+            out[i, 2, col] = -number(row, key) / 60.0
+        out[i, 2, 10] = -number(row, "pt_n_interchanges")
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        distance = number(row, "distance") / 10.0
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        distance = number(row, "distance") / 10.0
+        out[i, 0, 15] = -distance
+        out[i, 1, 16] = -distance
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+=======
+            out[i, 1, 17 + j] = value
+            out[i, 2, 21 + j] = value
+            out[i, 3, 25 + j] = value
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 1, 24] = female
+        out[i, 2, 25] = female
+        out[i, 3, 26] = female
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 1, 29] = female
+        out[i, 2, 30] = female
+        out[i, 3, 31] = female
+        out[i, 3, 32] = number(row, "driving_license")
+        out[i, 3, 33] = number(row, "car_ownership")
+        out[i, 2, 34] = number(row, "start_time_linear")
+        out[i, 3, 35] = number(row, "start_time_linear")
+        out[i, 3, 36] = number(row, "age") / 100.0
+>>>>>>> REPLACE

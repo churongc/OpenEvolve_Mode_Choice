@@ -1,0 +1,61 @@
+<design_rationale>
+- Replace the shared and mode-specific quadratic time terms with one shared log-time transform, allowing diminishing marginal time disutility with fewer overlapping parameters.
+- Keep the other existing alternative-specific effects; correct feature names to match their assignments and remove unused columns. The curve’s validation benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_squared",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+    "cycle_time_squared",
+    "pt_time_squared",
+=======
+    "log_time_shared",
+    "cycle_distance",
+    "car_license",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Shared curvature permits diminishing disutility for longer journeys.
+    x[:, :, 11] = np.column_stack([
+        (float(row[f"time_{mode}_min"]) / 60.0) ** 2
+        for mode in MODES
+        for row in rows
+    ]).reshape(4, n).T
+
+    # Alternative-specific time curvature complements the shared curve.
+    x[:, 1, 24] = [
+        (float(row["time_cycle_min"]) / 60.0) ** 2 for row in rows
+    ]
+    x[:, 2, 25] = [
+        (float(row["time_pt_min"]) / 60.0) ** 2 for row in rows
+    ]
+=======
+    # Shared concave transform permits diminishing marginal time disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+>>>>>>> REPLACE

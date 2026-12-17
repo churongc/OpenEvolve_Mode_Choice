@@ -1,0 +1,29 @@
+<design_rationale>
+- Add destination-mode interactions for PT access, waiting, and interchange burden, while retaining total PT time.
+- These components may capture convenience penalties not explained by aggregate time; correlated terms could increase coefficient variance.
+</design_rationale><design_rationale>
+- Add PT-specific access-time and interchange-burden features, retaining the existing total PT time term.
+- These may capture extra inconvenience beyond aggregate travel time; correlation with total time could limit their benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Petrol_car",
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

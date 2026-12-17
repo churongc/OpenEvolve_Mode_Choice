@@ -1,0 +1,26 @@
+<design_rationale>
+- Add separate PT access- and waiting-time disutilities, retaining total PT time to allow distinct effects.
+- These components may be correlated with total time, so their incremental benefit is uncertain; the model can estimate whether they add useful signal.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_pt",
+    "pt_interchanges",
+]
+=======
+    "age_pt",
+    "pt_interchanges",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        for col, key in enumerate(
+=======
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        out[i, 2, 39] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 40] = -number(row, "pt_waiting_time_min") / 60.0
+        for col, key in enumerate(
+>>>>>>> REPLACE

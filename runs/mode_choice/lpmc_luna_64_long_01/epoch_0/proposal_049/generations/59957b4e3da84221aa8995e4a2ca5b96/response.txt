@@ -1,0 +1,21 @@
+<design_rationale>
+- Replace cycle/PT age interactions with PT access-time and interchange penalties, retaining the existing total-time and other utility terms.
+- These interpretable PT-specific burdens may explain mode choice beyond aggregate travel time; correlated terms could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+>>>>>>> REPLACE

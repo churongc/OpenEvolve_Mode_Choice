@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-sxrlzemw",
+  "status": "complete",
+  "finished_at": "2026-11-11T23:00:49.548774+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0
+    },
+    "details": {
+      "evaluation": "9cc8c5b627f747af-b4f63d28d0964a96919bd25a8e08a1ee"
+    }
+  }
+}

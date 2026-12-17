@@ -1,0 +1,26 @@
+<design_rationale>
+- Keep the established constants and mode-specific time sensitivities; add a shared concave transform of travel time.
+- Diminishing marginal time disutility may capture nonlinear time response with one interpretable parameter; its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_deviation",
+]
+=======
+    "car_time_deviation",
+    "log_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    return x
+=======
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+>>>>>>> REPLACE

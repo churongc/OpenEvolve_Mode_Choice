@@ -1,0 +1,28 @@
+<design_rationale>
+- Add PT-specific waiting and transfer-walking disutilities alongside total PT time and interchange burden.
+- These components may capture differing perceived costs of PT minutes; overlap with total time could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 38] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

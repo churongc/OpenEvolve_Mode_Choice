@@ -1,0 +1,25 @@
+<design_rationale>
+- Retain the existing alternative-specific constants and mode-specific time, cost, and demographic effects.
+- Replace the redundant duplicate interchange penalty with a PT-specific waiting-time term and disaggregate PT time into observed components, offering interpretable service-quality signals; validation benefit is a hypothesis.
+</design_rationale> SEARCH/REPLACE maybe add features replacing last duplicate and add component decomposition? Focused. Existing total pt time plus access and waiting etc correlated. Replace duplicate interchange with rail/bus and waiting? Keep interchange tens. Add feature rail time and bus time: 41 total > current 39; replace pt_interchanges redundant with rail/bus perhaps 40. modify names tail replacing pt_interchanges with rail and bus = +1. assignments 38 remove duplicate, add 38,39. Existing array explicit indices K works. time minute negative hours.<design_rationale>
+- Keep the existing mode constants and core time, cost, and demographic terms.
+- Replace the redundant duplicate interchange penalty with PT rail- and bus-time features, testing whether the service mix adds useful information beyond total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+=======
+    "pt_waiting_time_hours",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+=======
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_rail_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_bus_time_min") / 60.0
+>>>>>>> REPLACE

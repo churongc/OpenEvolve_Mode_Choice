@@ -1,0 +1,29 @@
+<design_rationale>
+- Add age interactions for cycle and PT utility, complementing the existing car-age term.
+- This allows age-related mode preferences to differ across non-walk alternatives; whether it improves validation NLL is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+        age = number(row, "age") / 100.0
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

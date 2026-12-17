@@ -1,0 +1,74 @@
+<design_rationale>
+- Preserve the converged mode-specific time slopes, observed PT/car costs, and reference-coded constants.
+- Add a single PT access-time refinement beyond total PT time, a compact component adjustment with prior validation support; its benefit remains uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+]
+=======
+    "beta_cost_car",
+    "pt_access_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    return x
+=======
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE
+久久综合
+દ્ધ
+Need ensure patch exact. yes. But user asks module full? format patches. Good.<design_rationale>
+- Preserve mode-specific time effects, observed PT/car costs, and reference-coded constants.
+- Add one PT access-time refinement beyond total PT time; it is compact and has prior validation support, though its benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+]
+=======
+    "beta_cost_car",
+    "pt_access_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    return x
+=======
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

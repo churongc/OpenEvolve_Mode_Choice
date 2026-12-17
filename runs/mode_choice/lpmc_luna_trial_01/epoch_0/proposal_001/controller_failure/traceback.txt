@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/search.py", line 160, in run_batch
+    raise RuntimeError(f"LLM generation failed after retries ({', '.join(failed)}); no winner will be published")
+RuntimeError: LLM generation failed after retries (SubscriptionError); no winner will be published

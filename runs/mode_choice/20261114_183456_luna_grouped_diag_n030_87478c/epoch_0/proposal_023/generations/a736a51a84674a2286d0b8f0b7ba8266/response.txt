@@ -1,0 +1,57 @@
+<design_rationale>
+- Preserve the converged constants, mode-specific linear times, PT access refinement, and log-time flexibility.
+- Add a shared PT/car cost coefficient and a PT waiting-time refinement; omit the zero-filled walk/cycle costs.
+- These compact, interpretable terms may improve fit, but their validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_pt",
+    "beta_cost_car",
+    "pt_access_time_hours",
+    "beta_log_time",
+=======
+    "beta_log_time",
+    "beta_cost_pt_car",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 10] = np.log1p(hours)
+        if mode == "pt":
+            x[:, alternative, 7] = [
+                float(row["cost_pt"])
+                for row in rows
+            ]
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+=======
+        x[:, alternative, 7] = np.log1p(hours)
+        if mode == "pt":
+            x[:, alternative, 8] = [
+                float(row["cost_pt"])
+                for row in rows
+            ]
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+    x[:, 2, 10] = [
+        float(row["pt_waiting_time_min"]) / 60.0
+        for row in rows
+    ]
+>>>>>>> REPLACE

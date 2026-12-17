@@ -1,0 +1,19 @@
+% Requires \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & $K$ & Test NLL & Test acc. (\%) \\
+\midrule
+Simple MNL & 5 & 0.9341 & 59.40 \\
+Selected model & 14 & 0.7368 & 71.64 \\
+\bottomrule
+\end{tabular}
+\caption{Final held-out test performance after utility-structure selection.
+For both models, coefficients are refitted on the combined training and validation data.
+$K$ denotes the number of fitted coefficients. Test performance is not search feedback.}
+\label{tab:final-test}
+\end{table}
+
+After freezing the selected utility specification, both models were refitted on the combined training and validation data and evaluated on 26,320 held-out test observations. The selected model achieved 71.64\% accuracy, compared with 59.40\% for the simple MNL baseline (a 12.23-percentage-point improvement). Mean NLL decreased from 0.9341 to 0.7368, a relative reduction of 21.12\%. These results demonstrate improvement over this simple baseline in the selected case; they do not establish superiority over a carefully specified richer manual model, robustness across independent searches, or the causal benefit of diagnostic feedback.

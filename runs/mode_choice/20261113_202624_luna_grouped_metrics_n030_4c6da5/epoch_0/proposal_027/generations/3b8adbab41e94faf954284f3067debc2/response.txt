@@ -1,0 +1,81 @@
+<design_rationale>
+- Keep shared linear and concave time terms, but remove mode-specific time deviations that duplicate mode-specific time columns and can destabilize interpretation.
+- Add a small set of plausible relative-utility effects for car access, cycling distance, and peak travel; these may improve choice fit, but validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "log_time_hours",
+    "pt_transfer_walk",
+=======
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "log_time_hours",
+    "pt_transfer_walk",
+    "cycle_distance",
+    "car_license",
+    "car_ownership_car",
+    "female_cycle",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific time deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+=======
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # PT transfer walking contributes service burden beyond total journey time.
+    x[:, 2, 12] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+=======
+    # PT transfer walking contributes service burden beyond total journey time.
+    x[:, 2, 12] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    # Cycling distance and car access capture mode-specific relative appeal.
+    x[:, 1, 13] = [float(row["distance"]) / 1000.0 for row in rows]
+    x[:, 3, 14] = [float(row["driving_license"]) for row in rows]
+    x[:, 3, 15] = [float(row["car_ownership"]) for row in rows]
+
+    # Simple taste heterogeneity and peak-period shifts.
+    x[:, 1, 16] = [float(row["female"]) for row in rows]
+    x[:, 3, 17] = [float(row["purpose_B"]) for row in rows]
+    x[:, 3, 18] = [float(row["purpose_HBW"]) for row in rows]
+
+    x[:, 2, 19] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 3, 20] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

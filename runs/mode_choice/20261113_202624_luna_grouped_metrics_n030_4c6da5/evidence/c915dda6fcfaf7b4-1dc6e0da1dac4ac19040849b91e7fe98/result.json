@@ -1,0 +1,133 @@
+{
+  "code_sha256": "c915dda6fcfaf7b4ce5489a89959d7851c7e18e603e039d9bdbb10eb4182b90d",
+  "seeds": [
+    100042,
+    100043,
+    100044
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "car_time_squared",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+    "cycle_time_squared",
+    "pt_time_squared"
+  ],
+  "parameters": [
+    -4.852683620934974,
+    -2.5621048272880995,
+    -3.671628675837811,
+    -9.737486668907595,
+    -0.1474573181325607,
+    6.995170127789379,
+    9.426586123267127,
+    2.310518908188127,
+    -3.299313261581003,
+    -2.1183934166192895,
+    -0.10987545208259916,
+    1.0209616118948466,
+    -0.34254342007754346,
+    0.7363053211174208,
+    1.0969524135328583,
+    -0.39540757844679103,
+    -0.9454523295950152,
+    0.027550472289700773,
+    -0.14131802507142155,
+    -0.7011033661464261,
+    0.03990248531288496,
+    -0.14151674581096385,
+    -0.42292691928094367,
+    0.6340718738804119,
+    0.19352607345433606,
+    -2.75497565538896,
+    0.0
+  ],
+  "iterations": 8,
+  "fit": {
+    "solver_version": "qr_newton_lbfgs_v4",
+    "declared_features": 27,
+    "zero_or_common_columns": [
+      26
+    ],
+    "dependent_columns": [],
+    "effective_rank": 26,
+    "gradient_tolerance": 1e-06,
+    "attempts": [
+      {
+        "method": "damped_newton",
+        "stop_reason": "gradient_tolerance",
+        "iterations": 8,
+        "gradient_inf_norm": 1.894829447428037e-09
+      }
+    ],
+    "iterations": 8,
+    "train_mean_nll": 0.7124915065017976,
+    "gradient_inf_norm": 3.878844866308752e-15,
+    "elapsed_seconds": 0.9549728709971532,
+    "stability": {
+      "status": "no_warning_detected",
+      "warnings": [],
+      "refinement_steps": 1,
+      "stop_reason": "tight_gradient",
+      "coordinate_system": "training_QR_coordinates",
+      "parameter_relative_change": 1.441404570066941e-07,
+      "max_training_probability_change": 2.7798945590462587e-06,
+      "training_nll_reduction": 1.2212453270876722e-15,
+      "min_hessian_eigenvalue": 0.0005981277065741177,
+      "max_hessian_eigenvalue": 0.26980531266073704,
+      "interpretation": "Heuristic stability diagnostics; finite-MLE existence not certified"
+    },
+    "numerical_converged": true,
+    "fit_status": "numerically_converged_no_warning",
+    "converged": true
+  },
+  "behavior_diagnostics": {
+    "status": "disabled"
+  },
+  "feedback": "Validation NLL=0.700289; accuracy=0.7253; reference NLL=0.919124; train NLL=0.712492.\nColumns=27; effective rank=26; zero/common indices=[26]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=3.88e-15.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.",
+  "feedback_mode": "metrics",
+  "data_identity": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af"
+  },
+  "training_prediction_fingerprint": "b224e49d3b16539fd3c26412f9be32442c7c05f541ab9eb68ec839d04e676a94",
+  "fingerprint_rule": "SHA256 of training probabilities rounded to 8 decimals; equality on these rows only",
+  "train": {
+    "n": 43723,
+    "mean_nll": 0.7124915065017976,
+    "accuracy": 0.7214509525878828
+  },
+  "validation": {
+    "n": 11043,
+    "mean_nll": 0.7002887128545054,
+    "accuracy": 0.7253463732681337
+  },
+  "reference_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "combined_score": 0.5675663336147723
+}

@@ -1,0 +1,43 @@
+<design_rationale>
+- Keep the compact, converged 14-feature design and repair its column assignments so costs and PT refinements match their declared names.
+- Use mode-specific zeros for alternative-specific effects and omit placeholder walk/cycle costs; corrected features may improve fit, though the benefit is unmeasured.
+</design_rationale>
+
+<<<<<<< SEARCH
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours)
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["cost_pt"])
+        x[i, 3, 8] = float(row["cost_car"])
+        x[i, 2, 9] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 12] = float(ownership >= 1)
+        x[i, 3, 13] = float(ownership >= 2)
+=======
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours)
+
+    # Shared cost sensitivity for observed PT/car monetary costs.
+    x[:, 2, 8] = [float(row["cost_pt"]) for row in rows]
+    x[:, 3, 8] = [float(row["cost_car"]) for row in rows]
+
+    # PT component refinements and car availability effects.
+    x[:, 2, 9] = [float(row["pt_access_time_min"]) / 60.0 for row in rows]
+    x[:, 2, 10] = [float(row["pt_waiting_time_min"]) / 60.0 for row in rows]
+    x[:, 3, 11] = [float(row["driving_license"]) for row in rows]
+    x[:, 3, 12] = [float(float(row["car_ownership"]) >= 1) for row in rows]
+    x[:, 3, 13] = [float(float(row["car_ownership"]) >= 2) for row in rows]
+>>>>>>> REPLACE

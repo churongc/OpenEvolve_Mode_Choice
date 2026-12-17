@@ -1,0 +1,49 @@
+<design_rationale>
+- Replace the restrictive shared time slope with mode-specific time terms, retaining the three reference-coded constants and shared cost term.
+- This allows time sensitivity to differ by mode; it may improve fit, though the extra parameters could increase uncertainty.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Shared time and cost coefficients.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 4] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+=======
+    # Mode-specific time coefficients and a shared cost coefficient.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3 + alternative] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+>>>>>>> REPLACE

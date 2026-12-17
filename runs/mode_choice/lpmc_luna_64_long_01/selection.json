@@ -1,0 +1,52 @@
+{
+  "kind": "candidate",
+  "code_sha256": "9cc8c5b627f747afd656087583e128e85991c23cf72698c7050317fa6ed6cc6b",
+  "combined_score": 0.5665440379050344,
+  "reference_label": "linear_shared_time_cost",
+  "candidates": [
+    {
+      "code_sha256": "9cc8c5b627f747afd656087583e128e85991c23cf72698c7050317fa6ed6cc6b",
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0,
+      "valid": true,
+      "evaluation": "9cc8c5b627f747af-1b5c34c4bb2a4b49ad8af8d8c909035d",
+      "evaluation_attempt": "attempt-gx5qjuxe"
+    },
+    {
+      "code_sha256": "b1af4b0882aeefe2a2cf6f285be7bbacbec800b915dd71e0346105e055e607cd",
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0,
+      "valid": true,
+      "evaluation": "b1af4b0882aeefe2-10daa39e1c43419bb1d88e1904390831",
+      "evaluation_attempt": "attempt-yjtpuuyi"
+    },
+    {
+      "code_sha256": "1e563071bd1f88965f1fab9349109a94d0fa714366a13d5348502def9106e7df",
+      "combined_score": 0.5665440379050344,
+      "feature_count": 38.0,
+      "valid": true,
+      "evaluation": "1e563071bd1f8896-84d255c4d1594aba8971f28ade45642f",
+      "evaluation_attempt": "attempt-48dahxw3"
+    },
+    {
+      "code_sha256": "e4aa6aa36a3a9e9fa05a16962a8b967f7b7c3aecb27b9b6065a6a0a45195bafc",
+      "combined_score": 0.5663122104788864,
+      "feature_count": 39.0,
+      "valid": true,
+      "evaluation": "e4aa6aa36a3a9e9f-760317bd389549bba782dcdd7a00dc8f",
+      "evaluation_attempt": "attempt-cahhwjwy"
+    },
+    {
+      "code_sha256": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+      "combined_score": 0.5606961239693918,
+      "feature_count": 32.0,
+      "valid": true,
+      "evaluation": "f11ce746ae2093be-2cc2b6aa80204c10add38da5dfbea543",
+      "evaluation_attempt": "attempt-sakuth7a"
+    }
+  ],
+  "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5",
+  "manifest_file": "manifest.json",
+  "outer_evaluated": false,
+  "final_selection": "native"
+}

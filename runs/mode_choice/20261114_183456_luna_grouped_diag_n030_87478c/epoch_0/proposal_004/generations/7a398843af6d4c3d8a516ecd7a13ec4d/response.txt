@@ -1,0 +1,60 @@
+<design_rationale>
+- Keep the stable alternative constants and shared cost effect, but replace linear mode-specific time terms with diminishing-disutility curves.
+- Use a common log-time term plus mode-specific linear hours, allowing curvature while sharing one fitted coefficient and avoiding a separate curve per mode.
+- This may better capture time sensitivity over observed ranges; the validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+    "beta_log_time",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific time terms and a shared cost coefficient.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3 + alternative] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    return x
+=======
+    # Mode-specific linear time effects, shared log-time curvature, and cost.
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+        x[:, alternative, 8] = np.log1p(np.maximum(hours, 0.0))
+
+    return x
+>>>>>>> REPLACE

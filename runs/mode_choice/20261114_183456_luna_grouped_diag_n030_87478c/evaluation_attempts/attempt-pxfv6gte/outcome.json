@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-pxfv6gte",
+  "status": "complete",
+  "finished_at": "2026-11-14T23:42:07.233455+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.564731645873779,
+      "feature_count": 14.0
+    },
+    "details": {
+      "evaluation": "ccd086ae78339760-5e975f9b9f9144918f9f725da329f158",
+      "feedback": "Validation NLL=0.708417; accuracy=0.7264; reference NLL=0.919124; train NLL=0.719163.\nColumns=14; effective rank=14; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=4.19e-12.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.\nTraining probe findings (designed sample counts, NOT population percentages):\ntime_pt in_range/tail: 1/8 increases, max dP=0.00431, range=162.80..163.80.\ntime_pt extrapolation/outside_training_range: 1/1 increases, max dP=0.00444, range=163.80..164.80.\nTypical means predictor p05..p95; tail is the remainder. One-sided in-range differences stay within observed predictor limits. Extrapolation is labelled separately.\nThese are advisory conditional sensitivities, not causal evidence, hard constraints or score penalties. Diminishing time disutility is allowed. PT components/total move consistently; other fields are held fixed. Consider supported ranges, redundancy and predictive tradeoffs; retaining the structure is allowed. No test outcomes used."
+    }
+  }
+}

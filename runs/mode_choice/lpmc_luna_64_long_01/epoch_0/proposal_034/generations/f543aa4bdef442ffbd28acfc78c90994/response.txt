@@ -1,0 +1,37 @@
+<design_rationale>
+- Add PT-specific access and waiting-time terms alongside total PT time, to distinguish components that may carry different disutility.
+- Remove the redundant car fueltype “Average” indicator: the car constant and remaining fuel indicators already encode its reference category. The added terms may be limited by correlation with total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Average_car",
+    "fueltype_Diesel_car",
+=======
+    "pt_access_time_hours",
+    "fueltype_Diesel_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    "pt_interchanges",
+=======
+    "pt_interchanges",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        for col, key in enumerate(
+            ("fueltype_Average", "fueltype_Diesel", "fueltype_Hybrid", "fueltype_Petrol"),
+            start=32,
+        ):
+            out[i, 3, col] = number(row, key)
+=======
+        out[i, 2, 32] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        out[i, 2, 39] = -number(row, "pt_waiting_time_min") / 60.0
+        for col, key in enumerate(
+            ("fueltype_Diesel", "fueltype_Hybrid", "fueltype_Petrol"),
+            start=33,
+        ):
+            out[i, 3, col] = number(row, key)
+>>>>>>> REPLACE

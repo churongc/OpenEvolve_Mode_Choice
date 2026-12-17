@@ -1,0 +1,63 @@
+<design_rationale>
+- Replace weak cycle/PT age effects with mode-specific travel-time curvature, preserving the linear time terms.
+- This allows sensitivity to vary with trip duration while using one shared coefficient across alternatives; any validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "age_cycle",
+    "age_pt",
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+>>>>>>> REPLACE
+```
+The last replacement retains coefficient indexing? Feature list now 38 positions; term 37 is new yes. Existing age_car 31 etc and fuel indices 32-36. Good. Need feature magnitudes issue hours squared up to 1e6/60 squared = 277m then final clip; complies clipped feature. But each mode jointly feature, yes.<design_rationale>
+- Replace cycle/PT age effects with a shared squared travel-time feature, retaining the existing linear time terms.
+- This lets time sensitivity vary with trip duration; any validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "age_cycle",
+    "age_pt",
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+>>>>>>> REPLACE

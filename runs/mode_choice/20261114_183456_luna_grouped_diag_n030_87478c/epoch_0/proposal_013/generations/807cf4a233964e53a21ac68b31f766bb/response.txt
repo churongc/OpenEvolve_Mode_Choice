@@ -1,0 +1,28 @@
+<design_rationale>
+- Keep the converged constants and mode-specific total-time effects, while replacing the rail refinement with PT access-time refinement.
+- Access time may carry additional mode-choice disutility beyond total PT time; this single component keeps the model compact, though its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+    "pt_rail_time_hours",
+]
+=======
+    "beta_cost_car",
+    "pt_access_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Rail time refines the PT total-time effect.
+    x[:, 2, 9] = [
+        float(row["pt_rail_time_min"]) / 60.0
+        for row in rows
+    ]
+=======
+    # Access time refines the PT total-time effect.
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+>>>>>>> REPLACE

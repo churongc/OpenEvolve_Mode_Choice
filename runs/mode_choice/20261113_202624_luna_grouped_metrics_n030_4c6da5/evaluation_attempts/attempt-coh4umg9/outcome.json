@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-coh4umg9",
+  "status": "complete",
+  "finished_at": "2026-11-14T01:28:02.351116+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5193887720860574,
+      "feature_count": 9.0
+    },
+    "details": {
+      "evaluation": "bd0a7f65ba3adce2-6a350f6e676048d092c5ba003c7a4e6e",
+      "feedback": "Validation NLL=0.850503; accuracy=0.6201; reference NLL=0.919124; train NLL=0.851665.\nColumns=9; effective rank=9; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=5.44e-13.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification."
+    }
+  }
+}

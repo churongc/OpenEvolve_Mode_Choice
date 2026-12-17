@@ -1,0 +1,35 @@
+{
+  "run": "20261114_183456_luna_grouped_diag_n030_87478c",
+  "planned_proposals": 30,
+  "valid_proposal_slots": 29,
+  "evaluation_attempts": 29,
+  "no_evaluation_slots": [
+    16
+  ],
+  "unique_valid_source_hashes": 24,
+  "unique_training_prediction_fingerprints": 17,
+  "strict_improvement_proposals": [
+    1,
+    4,
+    6,
+    8,
+    12,
+    14
+  ],
+  "first_best_proposal": 14,
+  "baseline_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "selected_validation": {
+    "n": 11043,
+    "mean_nll": 0.708417405995882,
+    "accuracy": 0.7264330345014942
+  },
+  "selected_declared_features": 14,
+  "selected_effective_rank": 14,
+  "selected_code_sha256": "bc55a65963fe376c99c55f906d322a022ad8561ba6912bba2c77ce483f8e1bb0",
+  "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89",
+  "scope": "Saved validation evidence only. No inference, fitting or test evaluation."
+}

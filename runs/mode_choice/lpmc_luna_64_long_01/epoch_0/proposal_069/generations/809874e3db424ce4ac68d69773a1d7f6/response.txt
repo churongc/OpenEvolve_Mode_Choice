@@ -1,0 +1,33 @@
+<design_rationale>
+- Replace the shared quadratic travel-time term with PT-specific waiting and transfer-walking disutilities.
+- This lets the model distinguish time components that may affect PT choice differently, while avoiding a potentially redundant nonlinear term.
+- The benefit is a hypothesis; the new component times may overlap with reported total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            out[i, alt, col] = -hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

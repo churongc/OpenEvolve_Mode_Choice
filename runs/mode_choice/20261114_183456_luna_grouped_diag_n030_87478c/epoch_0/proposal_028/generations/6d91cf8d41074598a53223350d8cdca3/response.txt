@@ -1,0 +1,22 @@
+<design_rationale>
+- Add PT interchange count as a PT-specific feature, allowing transfers to have an interpretable disutility beyond their contribution to total travel time.
+- This is a focused, data-supported candidate; its benefit is hypothetical and may be limited if interchange count is redundant with PT time or access/waiting measures.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_ownership_two_plus",
+]
+=======
+    "car_ownership_two_plus",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+=======
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 2, 14] = float(row["pt_n_interchanges"])
+        x[i, 3, 11] = float(row["driving_license"])
+>>>>>>> REPLACE

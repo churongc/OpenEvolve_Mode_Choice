@@ -1,0 +1,395 @@
+{
+  "code_sha256": "7d9a36693afda2c307e83796509ff57a84ab15e8f9aa90ed3134f0a92b4a7eb6",
+  "seeds": [
+    45
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost_pt",
+    "beta_cost_car"
+  ],
+  "parameters": [
+    -4.8372101375382615,
+    -2.4172748713773067,
+    -1.9831643638222802,
+    -8.50462277123495,
+    -5.366875601295388,
+    -3.22125726640664,
+    -6.1916470638094925,
+    -0.1993509451638344,
+    -0.14317994380811672
+  ],
+  "iterations": 7,
+  "fit": {
+    "solver_version": "qr_newton_lbfgs_v4",
+    "declared_features": 9,
+    "zero_or_common_columns": [],
+    "dependent_columns": [],
+    "effective_rank": 9,
+    "gradient_tolerance": 1e-06,
+    "attempts": [
+      {
+        "method": "damped_newton",
+        "stop_reason": "gradient_tolerance",
+        "iterations": 7,
+        "gradient_inf_norm": 1.8249589764987977e-07
+      }
+    ],
+    "iterations": 7,
+    "train_mean_nll": 0.8569939446213446,
+    "gradient_inf_norm": 1.5646690158404898e-12,
+    "elapsed_seconds": 0.3929599699913524,
+    "stability": {
+      "status": "no_warning_detected",
+      "warnings": [],
+      "refinement_steps": 1,
+      "stop_reason": "tight_gradient",
+      "coordinate_system": "training_QR_coordinates",
+      "parameter_relative_change": 8.229211288110633e-06,
+      "max_training_probability_change": 3.551891936875995e-06,
+      "training_nll_reduction": 4.036437850629682e-12,
+      "min_hessian_eigenvalue": 0.00041673434358004233,
+      "max_hessian_eigenvalue": 0.3400762181706597,
+      "interpretation": "Heuristic stability diagnostics; finite-MLE existence not certified"
+    },
+    "numerical_converged": true,
+    "fit_status": "numerically_converged_no_warning",
+    "converged": true
+  },
+  "behavior_diagnostics": {
+    "status": "complete",
+    "sampling": "deterministic coverage of predictor ranges, not a prevalence sample",
+    "ranges": {
+      "time_walk": {
+        "unit": "minutes",
+        "min": 1.5166666800000002,
+        "p05": 9.19999998,
+        "p95": 213.49999998,
+        "max": 556.69999998
+      },
+      "time_cycle": {
+        "unit": "minutes",
+        "min": 0.36666666,
+        "p05": 3.19999998,
+        "p95": 67.61666664,
+        "max": 160.09999998
+      },
+      "time_pt": {
+        "unit": "minutes",
+        "min": 0.43333332,
+        "p05": 6.4833333,
+        "p95": 64.31666664000001,
+        "max": 163.8
+      },
+      "time_car": {
+        "unit": "minutes",
+        "min": 0.01666668,
+        "p05": 3.04999998,
+        "p95": 50.08333332,
+        "max": 123.64999998
+      },
+      "cost_pt": {
+        "unit": "GBP",
+        "min": 0.0,
+        "p05": 0.0,
+        "p95": 4.5,
+        "max": 13.2
+      },
+      "cost_car": {
+        "unit": "GBP",
+        "min": 0.0,
+        "p05": 0.13,
+        "p95": 11.84,
+        "max": 17.16
+      },
+      "pt_access": {
+        "unit": "minutes",
+        "min": 0.0,
+        "p05": 2.59999998,
+        "p95": 19.84999998,
+        "max": 53.51666664
+      },
+      "pt_waiting": {
+        "unit": "minutes",
+        "min": 0.0,
+        "p05": 0.0,
+        "p95": 10.56666666,
+        "max": 50.23333332
+      }
+    },
+    "results": [
+      {
+        "intervention": "time_walk",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_walk",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_walk",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 2,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_cycle",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_cycle",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_cycle",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_pt",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT total and largest existing duration component changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_pt",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT total and largest existing duration component changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_pt",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT total and largest existing duration component changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_car",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_car",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "time_car",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_pt",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_pt",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_pt",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_car",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_car",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "cost_car",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "Other input fields held fixed; conditional model sensitivity only",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_access",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_access",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_access",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_waiting",
+        "domain": "in_range",
+        "region": "typical",
+        "tested_rows": 16,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_waiting",
+        "domain": "in_range",
+        "region": "tail",
+        "tested_rows": 8,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      },
+      {
+        "intervention": "pt_waiting",
+        "domain": "extrapolation",
+        "region": "outside_training_range",
+        "tested_rows": 1,
+        "own_probability_increases": 0,
+        "max_probability_increase": 0.0,
+        "note": "PT component and total time changed together",
+        "attribute_range_with_increases": null
+      }
+    ],
+    "interpretation": "Conditional local sensitivity only. In-range/extrapolation are separate. No causal or global-monotonicity claim."
+  },
+  "feedback": "Validation NLL=0.852966; accuracy=0.6194; reference NLL=0.919124; train NLL=0.856994.\nColumns=9; effective rank=9; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=1.56e-12.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.\nTraining probes detected no own-probability increases on sampled checks; this is not a global proof.\nTypical means predictor p05..p95; tail is the remainder. One-sided in-range differences stay within observed predictor limits. Extrapolation is labelled separately.\nThese are advisory conditional sensitivities, not causal evidence, hard constraints or score penalties. Diminishing time disutility is allowed. PT components/total move consistently; other fields are held fixed. Consider supported ranges, redundancy and predictive tradeoffs; retaining the structure is allowed. No test outcomes used.",
+  "feedback_mode": "diagnostic",
+  "data_identity": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af"
+  },
+  "training_prediction_fingerprint": "fcdb5975f792ec07b8db859a55c174d1e7b0118ae3476f809862abfcfddd854a",
+  "fingerprint_rule": "SHA256 of training probabilities rounded to 8 decimals; equality on these rows only",
+  "train": {
+    "n": 43723,
+    "mean_nll": 0.8569939446213446,
+    "accuracy": 0.6229901882304508
+  },
+  "validation": {
+    "n": 11043,
+    "mean_nll": 0.8529656776250781,
+    "accuracy": 0.6193969030154849
+  },
+  "reference_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "combined_score": 0.518666838948917
+}

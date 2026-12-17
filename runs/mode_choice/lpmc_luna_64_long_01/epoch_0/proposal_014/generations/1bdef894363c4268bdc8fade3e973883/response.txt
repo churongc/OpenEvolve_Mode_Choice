@@ -1,0 +1,39 @@
+<design_rationale>
+- Represent PT time by its reported access, rail, bus, waiting, and transfer-walking components instead of one aggregate PT-time term.
+- This lets the model learn different disutilities for distinct PT time components; benefit depends on those fields containing useful, nonredundant variation.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_time_hours",
+=======
+    "pt_access_hours",
+    "pt_rail_hours",
+    "pt_bus_hours",
+    "pt_waiting_hours",
+    "pt_transfer_walk_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+        for key, col in (
+            ("pt_access_time_min", 5),
+            ("pt_rail_time_min", 6),
+            ("pt_bus_time_min", 7),
+            ("pt_waiting_time_min", 8),
+            ("pt_transfer_walking_time_min", 9),
+        ):
+            out[i, 2, col] = -number(row, key) / 60.0
+>>>>>>> REPLACE

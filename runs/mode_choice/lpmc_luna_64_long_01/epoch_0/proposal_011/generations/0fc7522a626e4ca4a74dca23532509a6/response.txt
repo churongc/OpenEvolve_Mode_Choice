@@ -1,0 +1,86 @@
+<design_rationale>
+- Use reported total PT travel time instead of separately fitted PT components and interchange count.
+- This gives PT a compact, interpretable time-disutility term and avoids potentially noisy, correlated component coefficients; the benefit is a hypothesis, not a measured result.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+    "pt_interchanges",
+=======
+    "pt_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            (1, "time_cycle_min", 4),
+            (3, "time_car_min", 6),
+=======
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # PT components can have distinct time disutilities.
+        for col, key in enumerate(
+            (
+                "pt_access_time_min",
+                "pt_rail_time_min",
+                "pt_bus_time_min",
+                "pt_waiting_time_min",
+                "pt_transfer_walking_time_min",
+            ),
+            start=5,
+        ):
+            out[i, 2, col] = -number(row, key) / 60.0
+        out[i, 2, 10] = -number(row, "pt_n_interchanges")
+
+=======
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 15] = -distance
+        out[i, 1, 16] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, 1, 17 + j] = value
+            out[i, 2, 21 + j] = value
+            out[i, 3, 25 + j] = value
+=======
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 1, 29] = female
+        out[i, 2, 30] = female
+        out[i, 3, 31] = female
+        out[i, 3, 32] = number(row, "driving_license")
+        out[i, 3, 33] = number(row, "car_ownership")
+        out[i, 2, 34] = number(row, "start_time_linear")
+        out[i, 3, 35] = number(row, "start_time_linear")
+        out[i, 3, 36] = number(row, "age") / 100.0
+        out[i, 3, 37] = number(row, "fueltype_Diesel")
+        out[i, 3, 38] = number(row, "fueltype_Hybrid")
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+=======
+        out[i, 1, 24] = female
+        out[i, 2, 25] = female
+        out[i, 3, 26] = female
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+>>>>>>> REPLACE

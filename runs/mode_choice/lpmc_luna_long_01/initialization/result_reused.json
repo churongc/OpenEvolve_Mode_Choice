@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "metrics": {
+    "combined_score": 0.5606961239693918,
+    "feature_count": 32.0,
+    "fitness_epoch": 0,
+    "fitness_is_stale": 0.0,
+    "evaluation_iteration": 0
+  },
+  "evaluation": "f11ce746ae2093be-93ae85d1c77340b6ae74da3b455b54c4",
+  "evaluation_attempt": "attempt-rl0c9xh8",
+  "code_sha256": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+  "design_rationale": "- Use interpretable mode-specific time and cost terms, three alternative constants with walk as reference, and a small set of distance and demographic effects.\n- Add purpose interactions for cycle, PT, and car, omitting one purpose category to avoid redundant terms; keep every feature deterministic and bounded.\n- This compact specification is a baseline hypothesis; it may miss useful nonlinearities or interactions.",
+  "reused_from": "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_trial_01/initialization",
+  "source_metrics": {
+    "combined_score": 0.5606961239693918,
+    "feature_count": 32.0,
+    "fitness_epoch": 0,
+    "fitness_is_stale": 0.0,
+    "evaluation_iteration": 0
+  }
+}

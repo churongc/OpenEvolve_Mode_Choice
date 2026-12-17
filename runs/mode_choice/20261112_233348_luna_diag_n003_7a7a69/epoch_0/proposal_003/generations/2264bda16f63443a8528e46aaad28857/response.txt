@@ -1,0 +1,47 @@
+<design_rationale>
+- Keep the stable alternative constants and mode-specific time slopes; add a small set of interpretable car-availability and commute-preference terms.
+- License and ownership may capture car utility beyond travel time, while a home-based-work indicator may capture commute-related car preference. These are predictive hypotheses, not causal claims.
+- Treat ownership as categories rather than a numeric vehicle count; the added terms may be weak or redundant if the data do not support them.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "cost_pt",
+    "cost_car",
+]
+=======
+    "cost_pt",
+    "cost_car",
+    "car_license",
+    "car_ownership_1",
+    "car_ownership_2",
+    "car_purpose_HBW",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Monetary costs are available only for PT and car.
+    x[:, 2, columns["cost_pt"]] = [float(row["cost_pt"]) for row in rows]
+    x[:, 3, columns["cost_car"]] = [float(row["cost_car"]) for row in rows]
+
+    return x
+=======
+    # Monetary costs are available only for PT and car.
+    x[:, 2, columns["cost_pt"]] = [float(row["cost_pt"]) for row in rows]
+    x[:, 3, columns["cost_car"]] = [float(row["cost_car"]) for row in rows]
+
+    # Car availability and commute-purpose utility terms.
+    x[:, 3, columns["car_license"]] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, columns["car_ownership_1"]] = [
+        float(float(row["car_ownership"]) == 1.0) for row in rows
+    ]
+    x[:, 3, columns["car_ownership_2"]] = [
+        float(float(row["car_ownership"]) == 2.0) for row in rows
+    ]
+    x[:, 3, columns["car_purpose_HBW"]] = [
+        float(row["purpose_HBW"]) for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

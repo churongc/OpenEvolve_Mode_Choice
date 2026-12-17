@@ -1,0 +1,8 @@
+<design_rationale>
+- Add PT-specific wait, rail, bus, and transfer-walking time terms alongside total PT time.
+- These distinguish components with potentially different perceived disutility; correlated travel-time terms may limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

@@ -1,0 +1,26 @@
+<design_rationale>
+- Add PT-specific waiting-time and interchange-burden terms alongside total PT time and access time.
+- These may capture service inconvenience not reflected by aggregate travel time; overlap with existing terms could limit benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+>>>>>>> REPLACE

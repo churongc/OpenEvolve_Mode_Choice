@@ -1,0 +1,59 @@
+{
+  "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89",
+  "manifest_file": "manifest.json",
+  "completed_proposals": 27,
+  "validation_seed": 70,
+  "evaluation_context": {
+    "seeds": [
+      70
+    ],
+    "sample_index": 28,
+    "proposal_index": 28,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89"
+  },
+  "program_order": [
+    "76fa85a0-7d01-44c4-82e5-bd68cf02552e",
+    "5eaca179-5967-4b50-b2fd-8943fcac1907",
+    "2a6748fd-505b-4b94-9929-5ec4f2b80b7e",
+    "abbfdc3f-e56e-461c-a0e5-a7affbc6bae1",
+    "90e61714-ca97-4c48-a023-fe91bd3c5305",
+    "19622729-b8ad-4a90-90a5-40588071db89",
+    "78738824-6c18-4a0b-9c10-4ffdf5e6dc3b",
+    "05b668b7-cca1-45e2-a6c3-79dfcbb9f77f",
+    "dca1bb93-98c8-4220-93fe-f9be74ed6372",
+    "9d1e8852-851c-4381-aa08-a6bac3c488d5",
+    "7a485077-177e-4c3a-8178-43a766bcf506",
+    "6ae2a83a-e9db-4d97-adc7-b75c783ca5d3",
+    "c65d30e0-ef47-48fb-b577-18ad49a70104",
+    "f0788b12-39d7-479d-9023-aeeed2ea1b79",
+    "55566b13-9de7-4500-ac86-cc3c257d5072",
+    "48763be4-2887-4cd9-abc6-acc2d9c55984",
+    "0e9d239e-c8ce-4d93-b5dc-990880c822e9",
+    "9b763283-24e2-4863-be4a-d38901e94402"
+  ],
+  "files": {
+    "database/metadata.json": "91a6539a4476d7bf29ad57d8d3a7565e402c09f2cfe54f4d383dd4616e8a235d",
+    "database/programs/05b668b7-cca1-45e2-a6c3-79dfcbb9f77f.json": "31c574674892b28b6ba3a0635c8a190dcb27dddbd4ae0c00f2978705d30916ab",
+    "database/programs/0e9d239e-c8ce-4d93-b5dc-990880c822e9.json": "aa8e4ba4cb7a383f977a3bad67e15443953a1b72a24e8837bfe3cccab893ea62",
+    "database/programs/19622729-b8ad-4a90-90a5-40588071db89.json": "512a85ba7e73c917b15172a4ada3cc7f29af0e423c55d0251c575663512245ff",
+    "database/programs/2a6748fd-505b-4b94-9929-5ec4f2b80b7e.json": "ce7a221294582a4077e27d958b73464a300e49160bde6b2c1bfc14cbda9713e6",
+    "database/programs/48763be4-2887-4cd9-abc6-acc2d9c55984.json": "8904d61f2667d50796151777e20fe9e0e365a7d11474d978efe22f3d2a8ebdf9",
+    "database/programs/55566b13-9de7-4500-ac86-cc3c257d5072.json": "89f3a014314e1e55043962be5e298e9f11503da53e709420009201873753ce74",
+    "database/programs/5eaca179-5967-4b50-b2fd-8943fcac1907.json": "662e6de8355777fe3e58487d646532e5b1d8bf77cc1dd6d4448b66813d0506a1",
+    "database/programs/6ae2a83a-e9db-4d97-adc7-b75c783ca5d3.json": "6b543da57c7eccd8e457ebd8baaedbeb1366214acb475c0e84d87e03c04a66d5",
+    "database/programs/76fa85a0-7d01-44c4-82e5-bd68cf02552e.json": "2461fb8a6cc53e70d30bde1a95dab151ced8f6e6ed07400497a10b56d37cab7b",
+    "database/programs/78738824-6c18-4a0b-9c10-4ffdf5e6dc3b.json": "0b6c0a92ee23f2ff48946a70808ba0b948235080bf77d95e004e25b40b6770ad",
+    "database/programs/7a485077-177e-4c3a-8178-43a766bcf506.json": "b9501300f26a2ec3d7df845ce2ed85120ce66c13bd13abc2d117af71d3fbb70d",
+    "database/programs/90e61714-ca97-4c48-a023-fe91bd3c5305.json": "7a35d680572f9a57cf52458590702b0b882eaed33ff61f2c76fd20c66bfb498d",
+    "database/programs/9b763283-24e2-4863-be4a-d38901e94402.json": "f61fc79d66c2233530b18d6fdb14ac2b997b1fce722bfa155643cebcf2e55cc4",
+    "database/programs/9d1e8852-851c-4381-aa08-a6bac3c488d5.json": "a88923f21b2056333a50dce68f23d8ddd263ca115c50eedfb1354206bf87f3dd",
+    "database/programs/abbfdc3f-e56e-461c-a0e5-a7affbc6bae1.json": "4da53756a844252a68cdeb910231573b8f0c328b5cf035a1dbcbea7f1ffea689",
+    "database/programs/c65d30e0-ef47-48fb-b577-18ad49a70104.json": "4662be36081f77a58c9a8ed699ad26a7f5c89e7849f9f3ab96a972db53958562",
+    "database/programs/dca1bb93-98c8-4220-93fe-f9be74ed6372.json": "b90a169d7cf0649859370d5eabe137dc80b667b41bf9e5c0000678b3c55bfd48",
+    "database/programs/f0788b12-39d7-479d-9023-aeeed2ea1b79.json": "5193349fb7e604be41557895557b8673a47a69a7b28cd196153d70fe5cc02aab",
+    "initial_policy.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e",
+    "shortlist/4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e"
+  }
+}

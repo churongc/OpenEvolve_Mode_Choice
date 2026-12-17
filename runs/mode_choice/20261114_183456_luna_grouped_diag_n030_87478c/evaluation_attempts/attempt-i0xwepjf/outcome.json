@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-i0xwepjf",
+  "status": "complete",
+  "finished_at": "2026-11-14T23:36:03.800420+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5193887720860574,
+      "feature_count": 9.0
+    },
+    "details": {
+      "evaluation": "bea8785dc41ba5e0-ecca6995d40c43d3ad75c4ac28dfb146",
+      "feedback": "Validation NLL=0.850503; accuracy=0.6201; reference NLL=0.919124; train NLL=0.851665.\nColumns=9; effective rank=9; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=5.44e-13.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.\nTraining probe findings (designed sample counts, NOT population percentages):\ntime_pt in_range/tail: 1/8 increases, max dP=0.00433, range=162.80..163.80.\ntime_pt extrapolation/outside_training_range: 1/1 increases, max dP=0.00435, range=163.80..164.80.\npt_waiting in_range/tail: 1/8 increases, max dP=0.000252, range=49.23..50.23.\npt_waiting extrapolation/outside_training_range: 1/1 increases, max dP=0.000276, range=50.23..51.23.\nTypical means predictor p05..p95; tail is the remainder. One-sided in-range differences stay within observed predictor limits. Extrapolation is labelled separately.\nThese are advisory conditional sensitivities, not causal evidence, hard constraints or score penalties. Diminishing time disutility is allowed. PT components/total move consistently; other fields are held fixed. Consider supported ranges, redundancy and predictive tradeoffs; retaining the structure is allowed. No test outcomes used."
+    }
+  }
+}

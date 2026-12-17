@@ -1,0 +1,33 @@
+<design_rationale>
+- Keep the existing mode-specific age effect for car and add separate age effects for walking and cycling.
+- Age may shift active-mode preferences differently from car preference; this is a hypothesis, and the extra coefficients may overfit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+    "fueltype_Diesel_car",
+=======
+    "age_car",
+    "age_walk",
+    "age_cycle",
+    "fueltype_Diesel_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 0, 32] = age
+        out[i, 1, 33] = age
+        out[i, 3, 34] = number(row, "fueltype_Diesel")
+        out[i, 3, 35] = number(row, "fueltype_Hybrid")
+        out[i, 3, 36] = number(row, "fueltype_Petrol")
+        out[i, 2, 37] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_n_interchanges") / 10.0
+>>>>>>> REPLACE

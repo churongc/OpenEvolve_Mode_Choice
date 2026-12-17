@@ -1,0 +1,24 @@
+<design_rationale>
+- Add PT- and car-specific distance terms alongside the existing walk and cycle terms.
+- This lets distance affect each mode’s utility differently; benefit is uncertain if distance is redundant with travel time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+    "pt_distance_tens",
+    "car_distance_tens",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+        out[i, 2, 38] = -distance
+        out[i, 3, 39] = -distance
+>>>>>>> REPLACE

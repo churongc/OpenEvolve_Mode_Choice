@@ -1,0 +1,23 @@
+<design_rationale>
+- Add a car-specific distance term while keeping the existing walk and cycle distance terms.
+- Trip distance may affect car preference beyond reported travel time; this adds one shared-coefficient feature without introducing redundant alternative constants.
+- Benefit is a hypothesis: the term may capture distance-related mode preference, but could be weak if travel time already explains it.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "travel_time_hours_squared",
+    "car_distance_tens",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+        out[i, 3, 38] = -distance
+>>>>>>> REPLACE

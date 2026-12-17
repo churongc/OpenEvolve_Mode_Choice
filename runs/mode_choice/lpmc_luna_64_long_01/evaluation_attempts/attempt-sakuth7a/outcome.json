@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-sakuth7a",
+  "status": "complete",
+  "finished_at": "2026-11-11T23:19:36.398020+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5606961239693918,
+      "feature_count": 32.0
+    },
+    "details": {
+      "evaluation": "f11ce746ae2093be-2cc2b6aa80204c10add38da5dfbea543"
+    }
+  }
+}

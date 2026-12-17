@@ -1,0 +1,38 @@
+<design_rationale>
+- Preserve the converged alternative constants, mode-specific time effects, and observed PT/car costs.
+- Add PT access-time refinement, a compact component term with prior validation evidence; it may capture extra access disutility beyond total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_pt",
+    "beta_cost_car",
+]
+=======
+    "beta_cost_pt",
+    "beta_cost_car",
+    "pt_access_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    return x
+=======
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

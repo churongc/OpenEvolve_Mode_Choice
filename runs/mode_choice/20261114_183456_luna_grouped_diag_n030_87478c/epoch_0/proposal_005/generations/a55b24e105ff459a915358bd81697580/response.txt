@@ -1,0 +1,32 @@
+<design_rationale>
+- Keep the converged mode-specific time effects and alternative constants.
+- Replace the unidentifiable shared cost column, whose walk/cycle values are placeholders, with PT and car cost effects only.
+- This avoids fitting unsupported costs for active travel; predictive benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_time_car_per_hour",
+    "beta_cost",
+=======
+    "beta_time_car_per_hour",
+    "beta_cost_pt",
+    "beta_cost_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+=======
+        if mode == "pt":
+            x[:, alternative, 7] = [
+                float(row["cost_pt"])
+                for row in rows
+            ]
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+>>>>>>> REPLACE

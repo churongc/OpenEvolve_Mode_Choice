@@ -1,0 +1,12 @@
+{
+  "code_sha256": "756ce375c484549de6d7fd0261a6b87b87a376e8678b282e03880437df962c7d",
+  "seeds": [
+    52
+  ],
+  "stage": "isolated_execution",
+  "reason": "Isolated execution failed or exceeded a resource limit",
+  "details": {
+    "returncode": 1,
+    "worker_log_truncated": false
+  }
+}

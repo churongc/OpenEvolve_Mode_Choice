@@ -1,0 +1,36 @@
+<design_rationale>
+- Add car-availability terms using license and ordinal ownership thresholds, which may capture a major difference in car attractiveness.
+- Preserve the existing mode-specific time, PT-component, cost, and constant terms; the added effects are hypotheses and may be weakly identified.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+=======
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "car_license",
+    "car_ownership_any",
+    "car_ownership_two_plus",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 2, 10] = [
+        float(row["pt_waiting_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+=======
+    x[:, 2, 10] = [
+        float(row["pt_waiting_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    # Car availability: license and ordinal ownership thresholds.
+    x[:, 3, 11] = [float(row["driving_license"]) for row in rows]
+    x[:, 3, 12] = [float(float(row["car_ownership"]) >= 1) for row in rows]
+    x[:, 3, 13] = [float(float(row["car_ownership"]) >= 2) for row in rows]
+
+    return x
+>>>>>>> REPLACE

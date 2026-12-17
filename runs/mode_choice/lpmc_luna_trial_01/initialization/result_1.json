@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "metrics": {
+    "combined_score": 0.5606961239693918,
+    "feature_count": 32.0,
+    "fitness_epoch": 0,
+    "fitness_is_stale": 0.0,
+    "evaluation_iteration": 0
+  },
+  "evaluation": "f11ce746ae2093be-a85c7beb27034a8abb75472a0de92ad8",
+  "evaluation_attempt": "attempt-j4jxzfoy",
+  "code_sha256": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+  "design_rationale": "- Use interpretable mode-specific time and cost terms, three alternative constants with walk as reference, and a small set of distance and demographic effects.\n- Add purpose interactions for cycle, PT, and car, omitting one purpose category to avoid redundant terms; keep every feature deterministic and bounded.\n- This compact specification is a baseline hypothesis; it may miss useful nonlinearities or interactions."
+}

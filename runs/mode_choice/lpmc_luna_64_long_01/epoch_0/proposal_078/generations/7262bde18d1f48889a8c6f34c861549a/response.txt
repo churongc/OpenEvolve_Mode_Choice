@@ -1,0 +1,32 @@
+<design_rationale>
+- Replace the shared nonlinear time-squared term with PT-specific waiting-time disutility.
+- PT waiting may affect mode choice differently from other travel time; this is a hypothesis, and the change gives up the quadratic time effect.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

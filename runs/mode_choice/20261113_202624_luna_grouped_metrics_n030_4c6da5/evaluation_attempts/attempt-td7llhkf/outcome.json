@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-td7llhkf",
+  "status": "complete",
+  "finished_at": "2026-11-14T01:28:48.902993+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5193887720860574,
+      "feature_count": 9.0
+    },
+    "details": {
+      "evaluation": "113c053ae2104558-97145ba65d5e479bab6e11d1e4ad26a0",
+      "feedback": "Validation NLL=0.850503; accuracy=0.6201; reference NLL=0.919124; train NLL=0.851665.\nColumns=9; effective rank=9; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=5.44e-13.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification."
+    }
+  }
+}

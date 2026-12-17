@@ -1,0 +1,6 @@
+﻿proposal,structure_zh,structure_en,declared_features,effective_rank,validation_rows,validation_nll,validation_accuracy_pct,fit_status,source_sha256
+0,共享时间、共享费用、3 个常数项,Shared time and cost; three ASCs,5,5,11043,0.9191243146008145,59.89314497871955,numerically_converged_no_warning,4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e
+1,方式特定时间、共享费用、3 个常数项,Mode-specific time; shared cost; three ASCs,8,8,11043,0.8529569854983678,61.903468260436476,numerically_converged_no_warning,d853eb8076c723a55e09c4fb45acdd96cd8766c8f6db0cceb547b06e337f97cf
+6,方式特定时间＋PT 接驳和等待项,Mode-specific time and PT access/wait terms,10,10,11043,0.8479206519680245,61.93969030154849,numerically_converged_no_warning,80188db4f9d5b224c9e75353482a72b9122ed7fc7d8d8d0266f6e42b0e835441
+8,第 6 轮结构＋汽车驾照和车辆拥有类别项,Proposal 6 specification + car license/ownership terms,13,13,11043,0.7093807849225487,72.77913610431948,numerically_converged_no_warning,ce20c79d1909ce3cf5325bada815abd0ae819f0012d6d11a4921b73e8b1239a4
+14,第 8 轮结构＋共享对数时间项（索引已修正）,Proposal 8 specification + shared log-time term,14,14,11043,0.708417405995882,72.64330345014942,numerically_converged_no_warning,bc55a65963fe376c99c55f906d322a022ad8561ba6912bba2c77ce483f8e1bb0

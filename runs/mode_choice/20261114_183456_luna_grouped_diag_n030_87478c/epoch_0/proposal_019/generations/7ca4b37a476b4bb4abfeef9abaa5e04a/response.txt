@@ -1,0 +1,24 @@
+<design_rationale>
+- Preserve the converged alternative constants, mode-specific time effects, and observed PT/car cost terms.
+- Replace the access-time refinement with a PT waiting-time refinement: waiting may have distinct disutility beyond total PT time, but its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+    "pt_access_time_hours",
+=======
+    "beta_cost_car",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    x[:, 2, 9] = [
+        float(row["pt_access_time_min"]) / 60.0
+        for row in rows
+    ]
+=======
+    x[:, 2, 9] = [
+        float(row["pt_waiting_time_min"]) / 60.0
+        for row in rows
+    ]
+>>>>>>> REPLACE

@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-f6_lnjne",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:28:23.130538+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5578967656005289,
+      "feature_count": 37.0
+    },
+    "details": {
+      "evaluation": "eee4dbf710695d49-a150e909ff864d4f90206b231516921a"
+    }
+  }
+}

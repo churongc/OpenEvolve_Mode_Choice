@@ -1,0 +1,8 @@
+{
+  "stage": "failed",
+  "epoch": 0,
+  "iteration": 1,
+  "completed_proposals": 0,
+  "failed_stage": "evolving",
+  "exception_type": "RuntimeError"
+}

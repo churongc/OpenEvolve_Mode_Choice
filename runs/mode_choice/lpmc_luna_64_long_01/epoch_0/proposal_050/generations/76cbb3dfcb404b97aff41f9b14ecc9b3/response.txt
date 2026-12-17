@@ -1,0 +1,25 @@
+<design_rationale>
+- Add a car-specific distance term alongside the existing walk and cycle distance effects.
+- Trip distance may shift utility toward car beyond its effect on active modes; this adds a directly estimable contrast.
+- The linear effect may be imperfect for long trips, and its benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+]
+=======
+    "age_cycle",
+    "age_pt",
+    "car_distance_tens",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+        out[i, 3, 39] = distance
+>>>>>>> REPLACE

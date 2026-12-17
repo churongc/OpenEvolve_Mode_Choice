@@ -1,0 +1,29 @@
+<design_rationale>
+- Add a shared quadratic travel-time feature alongside the existing linear time terms.
+- This allows time disutility to be nonlinear; whether it improves validation NLL is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+
+        # Cost disutility for the modes with reported costs.
+=======
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+
+        # Cost disutility for the modes with reported costs.
+>>>>>>> REPLACE

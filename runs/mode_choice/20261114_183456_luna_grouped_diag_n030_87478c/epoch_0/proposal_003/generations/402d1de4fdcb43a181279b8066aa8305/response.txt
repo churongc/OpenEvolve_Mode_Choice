@@ -1,0 +1,48 @@
+<design_rationale>
+- Preserve the converged mode-specific time model and three alternative constants.
+- Replace the placeholder shared cost term with observed PT and car costs only; walking and cycling costs are zero-filled, so they cannot identify meaningful cost effects.
+- This may improve interpretability and avoid fitting an unsupported cost effect, though it removes a potentially useful cost tradeoff.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost_pt",
+    "beta_cost_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+=======
+        if mode == "pt":
+            x[:, alternative, 7] = [
+                float(row["cost_pt"])
+                for row in rows
+            ]
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+>>>>>>> REPLACE

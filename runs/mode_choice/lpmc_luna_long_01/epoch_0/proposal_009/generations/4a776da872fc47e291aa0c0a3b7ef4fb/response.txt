@@ -1,0 +1,49 @@
+<design_rationale>
+- Decompose PT time into access, waiting, and remaining in-vehicle time, preserving the existing PT-time feature budget by repurposing two weaker time-of-day terms.
+- Keep all terms mode-specific and in hours; this may capture distinct sensitivities to PT time components, though the components may be correlated.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_time_hours",
+=======
+    "pt_rail_bus_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    "start_time_pt",
+    "start_time_car",
+=======
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # Travel-time disutility, expressed in hours.
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        # Travel-time disutility, expressed in hours.
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+        access = number(row, "pt_access_time_min")
+        waiting = number(row, "pt_waiting_time_min")
+        pt_total = number(row, "time_pt_min")
+        out[i, 2, 5] = -(pt_total - access - waiting) / 60.0
+        out[i, 2, 29] = -access / 60.0
+        out[i, 2, 30] = -waiting / 60.0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+=======
+>>>>>>> REPLACE

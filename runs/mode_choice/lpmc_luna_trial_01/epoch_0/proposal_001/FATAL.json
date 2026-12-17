@@ -1,0 +1,5 @@
+{
+  "error": "Proposal aborted; no winner will be published",
+  "exception_type": "RuntimeError",
+  "deadline_seconds": 3720
+}

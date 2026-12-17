@@ -1,0 +1,23 @@
+<design_rationale>
+- Replace the two age-by-mode terms with PT waiting-time and transfer-walking-time penalties.
+- These components may capture PT inconvenience beyond total travel time; their correlation with total time could limit the benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_cycle",
+    "age_pt",
+=======
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_transfer_walking_time_min") / 60.0
+>>>>>>> REPLACE

@@ -1,0 +1,24 @@
+<design_rationale>
+- Retain the shared time, cost, constants, and demographic structure; replace the cycle-distance term with a PT interchange penalty.
+- Interchanges plausibly add inconvenience beyond reported PT travel time; this is a hypothesis, and removing the distance effect may lose useful cycle information.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "walk_distance_tens",
+    "cycle_distance_tens",
+=======
+    "walk_distance_tens",
+    "pt_interchanges",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        # Distance terms allow distance effects beyond reported travel time.
+        distance = number(row, "distance") / 10.0
+        out[i, 0, 10] = -distance
+        out[i, 1, 11] = -distance
+=======
+        # Distance and interchange terms allow effects beyond reported travel time.
+        distance = number(row, "distance") / 10.0
+        out[i, 0, 10] = -distance
+        out[i, 2, 11] = -number(row, "pt_n_interchanges")
+>>>>>>> REPLACE

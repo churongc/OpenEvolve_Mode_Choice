@@ -1,0 +1,26 @@
+<design_rationale>
+- Add PT-specific waiting-time and transfer-walking-time disutilities alongside the existing total-time term.
+- These may capture differing sensitivity to inconvenient PT time components; their correlation with total time could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "travel_time_hours_squared",
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 38] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_transfer_walking_time_min") / 60.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

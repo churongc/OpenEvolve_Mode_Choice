@@ -1,0 +1,37 @@
+{
+  "manifest_sha256": "fb4f379271b709053068961cadc38ce69bb9ae0884605ba9330636267da0aede",
+  "manifest_file": "manifest.json",
+  "completed_proposals": 10,
+  "validation_seed": 52,
+  "evaluation_context": {
+    "seeds": [
+      52
+    ],
+    "sample_index": 10,
+    "proposal_index": 10,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "fb4f379271b709053068961cadc38ce69bb9ae0884605ba9330636267da0aede"
+  },
+  "program_order": [
+    "562ba461-427e-4e03-9057-78e64e4668e8",
+    "a895e7ff-4354-4011-a6b7-81bb967ffe2a",
+    "4d9657ae-04fd-4fcb-83e9-ace6192f915d",
+    "194dbe72-540b-4bc8-b784-bacd90c80d58",
+    "ec12fc41-84ac-4a21-af5b-0d7b01379c59",
+    "a34e45e2-d66d-4245-bcc4-412f394eaccf",
+    "0654012d-0c96-4d64-8644-6860a3f0c7d7"
+  ],
+  "files": {
+    "database/metadata.json": "224c19a1610c8fbdf3958c58fc38c0ce86c5f8f76cf01a44b6ad91b2f595ccef",
+    "database/programs/0654012d-0c96-4d64-8644-6860a3f0c7d7.json": "77e01ce9e243514dfc1cf3b7472773bf4d5165b1771bd0a4d631c17279aa5f19",
+    "database/programs/194dbe72-540b-4bc8-b784-bacd90c80d58.json": "17677a67becdaf5480d0a79dc3118d8dd73c1d5710a9fbe9cd4fc1749454a6b4",
+    "database/programs/4d9657ae-04fd-4fcb-83e9-ace6192f915d.json": "0190044d194a5077d5c8da216f485846502d7ef5e19b207313936844902ef10c",
+    "database/programs/562ba461-427e-4e03-9057-78e64e4668e8.json": "4302cd6cbf30f34c02130b6959b0dbede84bf79b6bf14e4e15cc51454837a466",
+    "database/programs/a34e45e2-d66d-4245-bcc4-412f394eaccf.json": "8f9a62064e4a912de7fcd9bd03179354fabd60f9edef4f725a7e55f6b664b968",
+    "database/programs/a895e7ff-4354-4011-a6b7-81bb967ffe2a.json": "40d4811e5473a769e6dcdf26c31d64b6072ec8a6aef7b8b8dc2df44c846fe99e",
+    "database/programs/ec12fc41-84ac-4a21-af5b-0d7b01379c59.json": "2724af580122f19dd67729ba11bfaac992ea6986d11c11daaca64d21723e434c",
+    "initial_policy.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e",
+    "shortlist/4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e.py": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e"
+  }
+}

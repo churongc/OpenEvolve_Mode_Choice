@@ -1,0 +1,24 @@
+<design_rationale>
+- Keep the existing mode-specific time and cost terms, but add a PT rail-time term alongside total PT time.
+- This allows rail time to have a different marginal utility from other PT time; its benefit is uncertain and may be limited if it is strongly correlated with total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_pt",
+]
+=======
+    "age_pt",
+    "pt_rail_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+=======
+        age = number(row, "age") / 100.0
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+        out[i, 2, 37] = -number(row, "pt_rail_time_min") / 60.0
+>>>>>>> REPLACE

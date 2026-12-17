@@ -1,0 +1,8 @@
+<design_rationale>
+- Add alternative-specific cycle, PT, and car travel-time curvature alongside the shared quadratic term.
+- Mode-specific curvature can capture differences in how time disutility grows by mode; extra correlated terms may limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

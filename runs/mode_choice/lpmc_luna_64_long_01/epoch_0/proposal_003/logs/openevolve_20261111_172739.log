@@ -1,0 +1,34 @@
+2026-11-11 17:27:39,244 - openevolve.controller - INFO - Logging to /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/epoch_0/proposal_003/logs/openevolve_20261111_172739.log
+2026-11-11 17:27:39,244 - openevolve.controller - INFO - Set random seed to 45 for reproducibility
+2026-11-11 17:27:39,245 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-11 17:27:39,245 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-11-11 17:27:39,245 - openevolve.evaluator - INFO - Successfully loaded evaluation function from /home/mode_choice/projects/cse595-evolve/evolve_harness/evaluator.py
+2026-11-11 17:27:39,245 - openevolve.evaluator - INFO - Initialized evaluator with /home/mode_choice/projects/cse595-evolve/evolve_harness/evaluator.py
+2026-11-11 17:27:39,245 - openevolve.controller - INFO - Initialized OpenEvolve with /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/initialization/initial_policy.py
+2026-11-11 17:27:39,245 - openevolve.evolution_trace - INFO - Evolution tracer initialized: /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/epoch_0/proposal_003/evolution_trace.jsonl
+2026-11-11 17:27:39,245 - openevolve.controller - INFO - Evolution tracing enabled: /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/epoch_0/proposal_003/evolution_trace.jsonl
+2026-11-11 17:27:39,246 - openevolve.database - INFO - Saved database with 2 programs to /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/checkpoints/000002-eb991a2400eb4a21bc60570fba34195b/database
+2026-11-11 17:27:39,247 - openevolve.controller - INFO - Skipping initial program addition (resuming from iteration 3 with 2 existing programs)
+2026-11-11 17:27:39,248 - openevolve.process_parallel - INFO - Initialized process parallel controller with 1 workers
+2026-11-11 17:27:39,248 - openevolve.process_parallel - INFO - Set max 16 tasks per child
+2026-11-11 17:27:39,248 - openevolve.process_parallel - INFO - Started process pool with 1 processes
+2026-11-11 17:27:39,249 - openevolve.controller - INFO - Using island-based evolution with 2 islands
+2026-11-11 17:27:39,249 - openevolve.database - INFO - Island Status:
+2026-11-11 17:27:39,249 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.5607, avg=0.5607, diversity=0.00, gen=0 (best: 38638c76-c092-40ec-bfdc-70e4d8006475)
+2026-11-11 17:27:39,249 - openevolve.database - INFO -    Island 1: 1 programs, best=0.5652, avg=0.5652, diversity=0.00, gen=1 (best: b16e8047-8171-497c-ac56-3c632d0456ed)
+2026-11-11 17:27:39,249 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 3 for 1 iterations (total: 4)
+2026-11-11 17:27:39,250 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-11-11 17:28:23,136 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'feature_count': 7}
+2026-11-11 17:28:23,136 - openevolve.process_parallel - INFO - Iteration 3: Program 07ca20bc-117d-4b47-9794-f11d98af427d (parent: 38638c76-c092-40ec-bfdc-70e4d8006475) completed in 43.42s | tokens: 3139 (prompt: 2016, completion: 1123)
+2026-11-11 17:28:23,136 - openevolve.process_parallel - INFO - Metrics: combined_score=0.5579, feature_count=37.0000, fitness_epoch=3.0000, fitness_is_stale=0.0000, evaluation_iteration=3.0000, valid=1.0000
+2026-11-11 17:28:23,136 - openevolve.process_parallel - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-11 17:28:23,136 - openevolve.process_parallel - INFO - 📊 Total LLM Token Usage (1 calls): total_tokens=3139 (prompt_tokens=2016, completion_tokens=1123)
+2026-11-11 17:28:23,146 - openevolve.process_parallel - INFO - Stopped process pool
+2026-11-11 17:28:23,146 - openevolve.evolution_trace - INFO - Evolution tracing complete. Total traces: 1
+2026-11-11 17:28:23,146 - openevolve.evolution_trace - INFO - Improvement rate: 0.00%
+2026-11-11 17:28:23,146 - openevolve.evolution_trace - INFO - Best improvements: {'combined_score': -0.0027993583688629142, 'feature_count': 5.0, 'fitness_epoch': 3, 'fitness_is_stale': 0.0, 'evaluation_iteration': 3, 'valid': 0.0}
+2026-11-11 17:28:23,146 - openevolve.evolution_trace - INFO - Worst declines: {'combined_score': -0.0027993583688629142, 'feature_count': 5.0, 'fitness_epoch': 3, 'fitness_is_stale': 0.0, 'evaluation_iteration': 3, 'valid': 0.0}
+2026-11-11 17:28:23,146 - openevolve.controller - INFO - Evolution tracer closed
+2026-11-11 17:28:23,146 - openevolve.controller - INFO - Using tracked best program: b16e8047-8171-497c-ac56-3c632d0456ed
+2026-11-11 17:28:23,146 - openevolve.controller - INFO - Evolution complete. Best program has metrics: combined_score=0.5652, feature_count=36.0000, fitness_epoch=2.0000, fitness_is_stale=0.0000, evaluation_iteration=2.0000, valid=1.0000
+2026-11-11 17:28:23,147 - openevolve.controller - INFO - Saved best program to /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/epoch_0/proposal_003/best/best_program.py with program info to /home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/epoch_0/proposal_003/best/best_program_info.json

@@ -1,0 +1,20 @@
+{
+  "attempt_id": "attempt-cqhaepfr",
+  "phase": "final_selection",
+  "started_at": "2026-11-14T01:36:04.132262+00:00",
+  "code_sha256": "bc494e7130eb335bb0733b0d6d8bf54eec26e7fda5aabe0bb4f08be55c374fe3",
+  "source_redacted": false,
+  "context": {
+    "seeds": [
+      100042,
+      100043,
+      100044
+    ],
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "fb4f379271b709053068961cadc38ce69bb9ae0884605ba9330636267da0aede",
+    "infrastructure_attempt": 1,
+    "infrastructure_max_attempts": 3,
+    "retry_of": null
+  }
+}

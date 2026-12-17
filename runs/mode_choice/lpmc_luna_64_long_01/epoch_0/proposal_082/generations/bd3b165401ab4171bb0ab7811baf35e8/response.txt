@@ -1,0 +1,9 @@
+<design_rationale>
+- Preserve the existing alternative-specific constants, time, cost, and demographic terms.
+- Replace the two weak age-by-mode terms with separate PT journey components, which may capture service-quality effects not represented by aggregate PT time.
+- These component times overlap with total PT time, so the fitted coefficients may be noisy or redundant.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

@@ -1,0 +1,27 @@
+<design_rationale>
+- Replace the redundant PT interchange duplicate with distinct PT access, waiting, and transfer-walking disutilities.
+- These component times may capture service-quality effects beyond aggregate PT time; their usefulness depends on independent variation and regularization from the trusted fit.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE
+、】【assistantmyzyňanalysis†final〕
+Need valid patch block only exact target search. replace feature names final two entries: pt_waiting_time_hours, pt_interchanges. One is duplicate interchange scaled versions. replace both with component times transfer walk and rail? We can use pt_transfer_walking_time, pt_rail_time perhaps 2 components, preserving 39 features. Access already. Add PT waiting and transfer walking, remove redundant interchange duplicate while retain interchange tens. Names replace `pt_waiting_time_hours`, `pt_interchanges` with `pt_transfer_walking_time_hours`, `pt_rail_time_hours` but assignments change waiting existing and interchange existing to component. Existing 36 interchange tens; 38 interchange duplicate. assign index38 transfer walking and index37 rail, losing waiting feature. Better index37 waiting, 38 transfer walking, redundant index36 interchanges tens remains. currently yes index36 interchange tens; index38 interchanges duplicate. So index38 transfer walking. only gain two time components? 37 already waiting. Keep it. Replace index38 name and assignment. Could add rail instead? transfer walking more orthogonal.<design_rationale>
+- Keep the existing PT waiting-time term and replace the duplicate interchange term with PT transfer-walking time.
+- This preserves feature count while adding a distinct measure of transfer burden; its benefit depends on variation not already captured by total PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+=======
+    "pt_waiting_time_hours",
+    "pt_transfer_walking_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+=======
+        out[i, 2, 38] = -number(row, "pt_transfer_walking_time_min") / 60.0
+>>>>>>> REPLACE

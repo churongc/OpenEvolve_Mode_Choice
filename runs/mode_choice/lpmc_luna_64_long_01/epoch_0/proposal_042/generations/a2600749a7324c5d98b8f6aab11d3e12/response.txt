@@ -1,0 +1,25 @@
+<design_rationale>
+- Add age effects specific to cycling and public transport while retaining the existing car age term.
+- These terms may capture age-related mode preferences beyond travel time; their benefit is a hypothesis and may be limited by collinearity.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+]
+=======
+    "pt_interchanges_tens",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 37] = age
+        out[i, 2, 38] = age
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+>>>>>>> REPLACE

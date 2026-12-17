@@ -1,0 +1,6 @@
+parameter,value_raw_scale,note
+ASC_walk,1.1887057043985143,walk ASC; car ASC fixed to 0
+ASC_cycle,-2.6517874819319784,cycle ASC; car ASC fixed to 0
+ASC_pt,0.6881228632511728,pt ASC; car ASC fixed to 0
+beta_time,-0.08965820085342081,generic coefficient shared across all mode-specific time columns
+beta_cost,-0.16990813373604807,generic coefficient shared across all mode-specific cost columns

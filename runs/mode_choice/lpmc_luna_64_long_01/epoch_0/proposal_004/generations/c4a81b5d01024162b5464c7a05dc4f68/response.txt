@@ -1,0 +1,30 @@
+<design_rationale>
+- Add age interactions for cycle and PT, complementing the existing car-age term.
+- Add a PT-specific interchange penalty, capturing transfer burden not represented by total travel time.
+- These terms may improve fit if preferences vary with age or transfers; correlated travel attributes may limit the gain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+        for col, key in enumerate(
+=======
+        age = number(row, "age") / 100.0
+        out[i, 3, 31] = age
+        out[i, 1, 36] = age
+        out[i, 2, 37] = age
+        out[i, 2, 38] = -number(row, "pt_n_interchanges")
+        for col, key in enumerate(
+>>>>>>> REPLACE

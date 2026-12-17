@@ -1,0 +1,20 @@
+{
+  "attempt_id": "attempt-f6_lnjne",
+  "phase": "proposal",
+  "started_at": "2026-11-11T22:28:00.984559+00:00",
+  "code_sha256": "eee4dbf710695d49bcca423cd591993a223fd2b73c8be576bb0d16015fb8cadc",
+  "source_redacted": false,
+  "context": {
+    "seeds": [
+      45
+    ],
+    "sample_index": 3,
+    "proposal_index": 3,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5",
+    "infrastructure_attempt": 1,
+    "infrastructure_max_attempts": 3,
+    "retry_of": null
+  }
+}

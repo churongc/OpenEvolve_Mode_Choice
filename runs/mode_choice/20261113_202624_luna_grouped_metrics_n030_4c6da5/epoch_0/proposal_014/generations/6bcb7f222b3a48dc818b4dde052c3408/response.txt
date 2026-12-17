@@ -1,0 +1,36 @@
+<design_rationale>
+- Add alternative-specific curvature for cycling and transit time while retaining shared curvature and car curvature.
+- This allows time sensitivity to vary by mode, potentially improving fit; the extra terms may be weakly identified.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "license_pt",
+    "license_cycle",
+]
+=======
+    "license_pt",
+    "license_cycle",
+    "cycle_time_squared",
+    "pt_time_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+=======
+    # Alternative-specific time curvature complements the shared curve.
+    x[:, 1, 24] = [
+        (float(row["time_cycle_min"]) / 60.0) ** 2 for row in rows
+    ]
+    x[:, 2, 25] = [
+        (float(row["time_pt_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+>>>>>>> REPLACE

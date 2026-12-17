@@ -1,0 +1,85 @@
+{
+  "code_sha256": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e",
+  "seeds": [
+    42
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost"
+  ],
+  "parameters": [
+    -3.874389394750383,
+    -0.5112496672566373,
+    -1.2073764481461509,
+    -5.354484414585058,
+    -0.17053541964800847
+  ],
+  "iterations": 6,
+  "fit": {
+    "solver_version": "qr_newton_lbfgs_v4",
+    "declared_features": 5,
+    "zero_or_common_columns": [],
+    "dependent_columns": [],
+    "effective_rank": 5,
+    "gradient_tolerance": 1e-06,
+    "attempts": [
+      {
+        "method": "damped_newton",
+        "stop_reason": "gradient_tolerance",
+        "iterations": 6,
+        "gradient_inf_norm": 2.5353193359503964e-08
+      }
+    ],
+    "iterations": 6,
+    "train_mean_nll": 0.9209396506262946,
+    "gradient_inf_norm": 1.291591615429993e-14,
+    "elapsed_seconds": 0.2959320869995281,
+    "stability": {
+      "status": "no_warning_detected",
+      "warnings": [],
+      "refinement_steps": 1,
+      "stop_reason": "tight_gradient",
+      "coordinate_system": "training_QR_coordinates",
+      "parameter_relative_change": 6.895692058216229e-07,
+      "max_training_probability_change": 3.8972654636815207e-07,
+      "training_nll_reduction": 3.83026943495679e-14,
+      "min_hessian_eigenvalue": 0.002049331402120232,
+      "max_hessian_eigenvalue": 0.32218030190784175,
+      "interpretation": "Heuristic stability diagnostics; finite-MLE existence not certified"
+    },
+    "numerical_converged": true,
+    "fit_status": "numerically_converged_no_warning",
+    "converged": true
+  },
+  "behavior_diagnostics": {
+    "status": "disabled"
+  },
+  "feedback": "Validation NLL=0.919124; accuracy=0.5989; reference NLL=0.919124; train NLL=0.920940.\nColumns=5; effective rank=5; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=1.29e-14.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.",
+  "feedback_mode": "metrics",
+  "data_identity": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af"
+  },
+  "training_prediction_fingerprint": "45f91b3ec84a4d7069f03ec9b37b0e15f06ae21a2216b817690a424e0df40a52",
+  "fingerprint_rule": "SHA256 of training probabilities rounded to 8 decimals; equality on these rows only",
+  "train": {
+    "n": 43723,
+    "mean_nll": 0.9209396506262946,
+    "accuracy": 0.6032980353589644
+  },
+  "validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "reference_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "combined_score": 0.5
+}

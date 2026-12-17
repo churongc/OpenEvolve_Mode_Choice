@@ -1,0 +1,17 @@
+<design_rationale>
+- Replace the weakly motivated age effect on car utility with a PT-interchange penalty.
+- Keep the feature count and alternative-constant structure unchanged; the new term is PT-specific and bounded.
+- This may capture transfer aversion not explained by total PT time, though its benefit depends on the data.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+=======
+    "pt_interchanges",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 2, 31] = -number(row, "pt_n_interchanges")
+>>>>>>> REPLACE

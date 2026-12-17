@@ -1,0 +1,46 @@
+<design_rationale>
+- Replace the common squared-time term with PT service components: access, rail, bus, and waiting time.
+- Component-specific effects may distinguish perceived PT quality better than aggregate duration; coefficients remain interpretable, with validation benefit uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE
+<design_rationale>
+- Replace the shared squared-time feature with PT rail, bus, waiting, and transfer-walking time components.
+- These may capture distinct PT disutilities beyond aggregate travel time; the validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+    "pt_transfer_walk_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_rail_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_bus_time_min") / 60.0
+        out[i, 2, 39] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 40] = -number(row, "pt_transfer_walking_time_min") / 60.0
+>>>>>>> REPLACE

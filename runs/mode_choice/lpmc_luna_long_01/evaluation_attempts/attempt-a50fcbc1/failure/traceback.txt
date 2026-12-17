@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/attempts.py", line 30, in record_call
+    result = call()
+             ^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/attempts.py", line 95, in call
+    metrics, details = self.evaluator.evaluate(code, seeds)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/evaluator.py", line 70, in evaluate
+    else _EVALUATOR.evaluate(source, seeds))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/mode_choice/lpmc_problem/problem.py", line 33, in evaluate
+    names, x_train = extract(code, train_rows)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/mode_choice/lpmc_problem/core.py", line 75, in extract
+    return map_records(PACKAGE / "worker.py", code, records,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/sandbox.py", line 191, in map_records
+    names, X = run(records, budgets[0])
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/sandbox.py", line 187, in run
+    return run_isolated(worker, code, batch, limits=limits, max_source_bytes=max_source_bytes,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/sandbox.py", line 133, in run_isolated
+    raise failure("Isolated execution failed or exceeded a resource limit", "isolated_execution",
+evolve_harness.problem.InvalidCandidate: Isolated execution failed or exceeded a resource limit

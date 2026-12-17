@@ -1,0 +1,37 @@
+<design_rationale>
+- Preserve the existing interpretable utility structure and make categorical purpose coding resilient by using the supplied purpose label when numeric indicators are absent.
+- This should reduce missing purpose interactions for valid rows; unknown labels remain in the omitted reference category.
+</design_rationale>
+>>>>>>> REPLACE
+<design_rationale>
+- Keep the current alternative-specific purpose effects, but fall back to `purpose_label` when the numeric purpose indicators are all zero.
+- This may recover purpose information in rows with missing indicator fields; unrecognized labels stay in the reference category.
+</design_rationale>
+
+<<<<<<< SEARCH
+        purpose_keys = ("purpose_B", "purpose_HBE", "purpose_HBO", "purpose_HBW")
+        for j, key in enumerate(purpose_keys):
+            value = number(row, key)
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+=======
+        purpose_keys = ("purpose_B", "purpose_HBE", "purpose_HBO", "purpose_HBW")
+        purpose_values = [number(row, key) for key in purpose_keys]
+        if not any(purpose_values):
+            purpose_label = str(row.get("purpose_label", "")).strip().upper()
+            purpose_aliases = {
+                "B": 0, "BUSINESS": 0,
+                "HBE": 1, "HOME-BASED EMPLOYMENT": 1,
+                "HBO": 2, "HOME-BASED OTHER": 2,
+                "HBW": 3, "HOME-BASED WORK": 3,
+            }
+            purpose_index = purpose_aliases.get(purpose_label)
+            if purpose_index is not None:
+                purpose_values[purpose_index] = 1.0
+        for j, value in enumerate(purpose_values):
+            out[i, 1, 12 + j] = value
+            out[i, 2, 16 + j] = value
+            out[i, 3, 20 + j] = value
+>>>>>>> REPLACE
+RGCTXThe patch adds a `purpose_label` fallback for rows whose numeric purpose indicators are all zero. Unrecognized labels remain in the omitted reference category.

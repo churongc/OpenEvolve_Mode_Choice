@@ -1,0 +1,58 @@
+<design_rationale>
+- Add age interactions to cycle and PT utility while retaining the existing mode-specific travel-time and cost structure.
+- This lets age shift relative mode preferences beyond the current car-age effect; added coefficients may increase estimation noise.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+        age = number(row, "age") / 100.0
+        out[i, 1, 40] = age
+        out[i, 2, 41] = age
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE
+ 
+િયલ
+The feature list and assigned columns remain consistent at 42 features; age is scaled to avoid unnecessarily large values. No validation improvement is guaranteed. 
+-vesm
+Need output only requested rationale and patches, accidental extra commentary after patch? above has commentary before patch okay but final line maybe weird. Need ensure no trailing.<design_rationale>
+- Add age interactions to cycle and PT utility while retaining the existing mode-specific travel-time and cost structure.
+- This lets age shift relative mode preferences beyond the current car-age effect; added coefficients may increase estimation noise.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+        age = number(row, "age") / 100.0
+        out[i, 1, 40] = age
+        out[i, 2, 41] = age
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

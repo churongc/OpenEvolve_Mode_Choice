@@ -1,0 +1,50 @@
+<design_rationale>
+- Add car-specific fuel-type indicators, PT access and interchange penalties, and shared travel-time curvature.
+- These interpretable terms may capture fuel-related preference and variation in time disutility beyond the existing linear terms; correlated features may limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+>>>>>>> REPLACE

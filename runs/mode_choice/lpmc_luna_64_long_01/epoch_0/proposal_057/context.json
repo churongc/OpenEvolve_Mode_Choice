@@ -1,0 +1,38 @@
+{
+  "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+  "settings": {
+    "lpmc_data": "/home/mode_choice/projects/cse595-evolve/mode_choice/data/lpmc_for_llm_mode.csv",
+    "lpmc_splits": "/home/mode_choice/projects/cse595-evolve/mode_choice/data/splits_pilot.json"
+  },
+  "provenance": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "96cdcee9c54b434844f9a748c49631e65360b7ec1d750f28915f36ec6fdb0f51",
+    "numpy_version": "2.5.4",
+    "scipy_version": "1.18.1"
+  },
+  "execution_protocol": {
+    "max_features": 64,
+    "max_magnitude": 1000000.0,
+    "split": "fixed_pilot",
+    "availability": "all_four",
+    "fit": "unregularized_mnl_train_only_scaling"
+  },
+  "seeds": [
+    99
+  ],
+  "evidence": "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/evidence",
+  "evaluation_context": {
+    "seeds": [
+      99
+    ],
+    "sample_index": 57,
+    "proposal_index": 57,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5"
+  },
+  "evaluation_attempts": "/home/mode_choice/projects/cse595-evolve/runs/mode_choice/lpmc_luna_64_long_01/evaluation_attempts",
+  "fitness_epoch": 57,
+  "infrastructure_attempts": 3,
+  "feedback_max_bytes": 4000
+}

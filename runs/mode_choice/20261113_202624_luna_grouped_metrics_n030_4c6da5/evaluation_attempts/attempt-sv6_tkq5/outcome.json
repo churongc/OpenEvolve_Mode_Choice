@@ -1,0 +1,15 @@
+{
+  "attempt_id": "attempt-sv6_tkq5",
+  "status": "complete",
+  "finished_at": "2026-11-14T01:29:12.295586+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5653983975954704,
+      "feature_count": 22.0
+    },
+    "details": {
+      "evaluation": "596e0e0573101a03-85f5728c50944ad394d6c179fb3f7866",
+      "feedback": "Validation NLL=0.706498; accuracy=0.7260; reference NLL=0.919124; train NLL=0.718138.\nColumns=22; effective rank=22; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=6.37e-13.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification."
+    }
+  }
+}

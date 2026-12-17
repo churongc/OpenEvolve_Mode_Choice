@@ -1,0 +1,147 @@
+<design_rationale>
+- Keep the strong shared time, mode-specific, and access features, while removing the PT time-composition terms that are redundant with total PT time and correlated with existing PT burdens.
+- Replace them with shared diminishing time curvature and PT-specific car-access interactions, which may capture nonlinear time sensitivity and household heterogeneity without adding many parameters.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "PT_rail_time",
+    "PT_bus_time",
+    "PT_transfer_walk_time",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+=======
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # A modest curvature basis lets the car time penalty flatten on long trips.
+    x[:, 3, 11] = [
+        (float(row["time_car_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # PT time composition: distinguish in-vehicle rail/bus and transfer walking.
+    x[:, 2, 12] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 13] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 14] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0 for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 15] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+
+    # Household car access and license are alternative-specific utility shifts.
+    x[:, 3, 16] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, 17] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, 18] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+
+    # Basic demographic and purpose-specific heterogeneity.
+    x[:, 1, 19] = [
+        float(row["female"]) for row in rows
+    ]
+    x[:, 3, 20] = [
+        float(row["age"]) / 50.0 for row in rows
+    ]
+    x[:, 3, 21] = [
+        float(row["purpose_B"]) for row in rows
+    ]
+    x[:, 3, 22] = [
+        float(row["purpose_HBW"]) for row in rows
+    ]
+
+    # Time-of-day indicators are derived from the supplied linear clock field.
+    x[:, 2, 23] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 3, 24] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+=======
+    # Shared curvature permits diminishing disutility for longer journeys.
+    x[:, :, 11] = np.column_stack([
+        (float(row[f"time_{mode}_min"]) / 60.0) ** 2
+        for mode in MODES
+        for row in rows
+    ]).reshape(4, n).T
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+
+    # Household car access and license are alternative-specific utility shifts.
+    x[:, 3, 13] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, 14] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, 15] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+
+    # Basic demographic and purpose-specific heterogeneity.
+    x[:, 1, 16] = [
+        float(row["female"]) for row in rows
+    ]
+    x[:, 3, 17] = [
+        float(row["age"]) / 50.0 for row in rows
+    ]
+    x[:, 3, 18] = [
+        float(row["purpose_B"]) for row in rows
+    ]
+    x[:, 3, 19] = [
+        float(row["purpose_HBW"]) for row in rows
+    ]
+
+    # Time-of-day indicators are derived from the supplied linear clock field.
+    x[:, 2, 20] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 3, 21] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+
+    # License may affect the relative appeal of transit and cycling.
+    x[:, 2, 22] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 1, 23] = [
+        float(row["driving_license"]) for row in rows
+    ]
+>>>>>>> REPLACE

@@ -1,0 +1,20 @@
+{
+  "attempt_id": "attempt-bhid_kxr",
+  "phase": "proposal",
+  "started_at": "2026-11-14T23:38:28.183342+00:00",
+  "code_sha256": "55d3c3806185dff4c5957c97b6344064e7d40693a7bede2886fd6aa7d028d41a",
+  "source_redacted": false,
+  "context": {
+    "seeds": [
+      57
+    ],
+    "sample_index": 15,
+    "proposal_index": 15,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89",
+    "infrastructure_attempt": 1,
+    "infrastructure_max_attempts": 3,
+    "retry_of": null
+  }
+}

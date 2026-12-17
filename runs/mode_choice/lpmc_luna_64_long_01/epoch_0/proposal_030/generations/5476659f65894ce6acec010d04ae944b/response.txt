@@ -1,0 +1,26 @@
+<design_rationale>
+- Add PT waiting-time and transfer-walking-time interactions while retaining total PT time and existing access/interchange terms.
+- These components may capture distinct burdens beyond aggregate travel time; their correlation with total time may limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+    "pt_transfer_walk_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_transfer_walking_time_min") / 60.0
+>>>>>>> REPLACE

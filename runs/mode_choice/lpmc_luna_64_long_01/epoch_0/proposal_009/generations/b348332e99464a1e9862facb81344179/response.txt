@@ -1,0 +1,56 @@
+<design_rationale>
+- Add three car-specific fuel-type indicators, with Average implicitly omitted.
+- These shared-coefficient utility features may capture car-choice heterogeneity; their validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE
+'final'<design_rationale>
+- Add three car-specific fuel-type indicators, omitting Average as the reference.
+- They may capture car-choice heterogeneity; validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

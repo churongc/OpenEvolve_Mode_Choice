@@ -1,0 +1,31 @@
+<design_rationale>
+- Replace the shared squared-time term with a PT-specific waiting-time feature.
+- Waiting time may affect PT choice differently from in-vehicle time; this adds an interpretable distinction while retaining the feature count.
+- Benefit is a hypothesis; the extra term may not help validation NLL.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+=======
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

@@ -1,0 +1,27 @@
+<design_rationale>
+- Retain the existing mode-specific time, cost, and demographic terms, and add age interactions for cycle and PT.
+- These terms may capture age-related mode preferences beyond the existing car-age effect; extra coefficients could also add estimation noise.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+]
+=======
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 39] = number(row, "fueltype_Petrol")
+        age = number(row, "age") / 100.0
+        out[i, 1, 40] = age
+        out[i, 2, 41] = age
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

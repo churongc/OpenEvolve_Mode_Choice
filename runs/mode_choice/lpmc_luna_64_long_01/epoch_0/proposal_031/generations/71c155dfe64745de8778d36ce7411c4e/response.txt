@@ -1,0 +1,42 @@
+<design_rationale>
+- Add explicit fuel-type effects on car utility and PT access/interchange burdens, keeping the existing shared time and cost structure.
+- These interpretable mode-specific terms may explain car preference and PT inconvenience beyond totals; correlated predictors may limit gains.
+</design_rationale>  
+<design_rationale>
+- Add car-specific fuel-type indicators and PT-specific access-time and interchange penalties.
+- These terms may capture mode preferences and PT inconvenience beyond total travel time, though correlation may limit their benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_car",
+    "age_car",
+]
+=======
+    "start_time_car",
+    "age_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+        out[i, 3, 33] = number(row, "fueltype_Hybrid")
+        out[i, 3, 34] = number(row, "fueltype_Petrol")
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

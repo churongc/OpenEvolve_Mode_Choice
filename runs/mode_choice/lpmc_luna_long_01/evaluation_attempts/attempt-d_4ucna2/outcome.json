@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-d_4ucna2",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:22:51.635814+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5645754481565288,
+      "feature_count": 32.0
+    },
+    "details": {
+      "evaluation": "bea4f3d62e569d6e-56ce000ef543407fbab9cc511ac5b88d"
+    }
+  }
+}

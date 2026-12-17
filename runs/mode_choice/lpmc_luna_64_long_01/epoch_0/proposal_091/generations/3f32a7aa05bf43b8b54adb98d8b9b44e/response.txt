@@ -1,0 +1,8 @@
+<design_rationale>
+- Add a small set of mode-specific time-sensitivity interactions with driving-license and car-ownership status.
+- These allow traveler constraints to shift relative mode utilities beyond the existing car constant; gains are a hypothesis and may be limited by correlated indicators.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

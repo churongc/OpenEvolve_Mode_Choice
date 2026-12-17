@@ -1,0 +1,33 @@
+<design_rationale>
+- Retain the reference-coded constants, shared cost, and mode-specific linear time effects; replace the shared log-time curve with a single PT service-quality feature.
+- PT access, waiting, transfer walking, and interchanges may capture travel burdens not represented by total PT time. This may help validation fit, though the added term can overlap with PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "log_time_hours",
+=======
+    "pt_nonride_burden",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+=======
+    # PT-specific access, waiting, transfer walking, and interchange burden.
+    x[:, 2, 8] = [
+        (
+            float(row["pt_access_time_min"])
+            + float(row["pt_waiting_time_min"])
+            + float(row["pt_transfer_walking_time_min"])
+        ) / 60.0 + float(row["pt_n_interchanges"])
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

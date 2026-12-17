@@ -1,0 +1,61 @@
+<design_rationale>
+- Keep reference-coded constants and shared time/cost effects, adding mode-specific time deviations and a shared log-time curve.
+- This allows mode-specific sensitivity and diminishing marginal time disutility; the extra flexibility may help validation fit but could be less stable.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "pt_nonride_burden",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "log_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # PT-specific access, waiting, interchange, and transfer burden.
+    x[:, 2, 5] = [
+        sum(float(row[key]) for key in (
+            "pt_access_time_min",
+            "pt_waiting_time_min",
+            "pt_transfer_walking_time_min",
+        )) / 60.0 + float(row["pt_n_interchanges"])
+        for row in rows
+    ]
+
+    return x
+=======
+    # Mode-specific time deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+>>>>>>> REPLACE

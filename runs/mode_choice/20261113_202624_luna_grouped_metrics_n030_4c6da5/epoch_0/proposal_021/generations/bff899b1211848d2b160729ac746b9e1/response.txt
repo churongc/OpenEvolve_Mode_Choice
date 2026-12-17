@@ -1,0 +1,127 @@
+<design_rationale>
+- Keep the well-performing reference constants and shared/mode-specific time and cost effects.
+- Replace overlapping quadratic time terms and weak demographic/time indicators with a shared concave log-time transform and PT transfer-walking burden.
+- The added curvature and service burden may capture diminishing time disutility and PT inconvenience, though their validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_time_squared",
+    "time_squared_shared",
+    "cycling_distance",
+    "car_licensed",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+    "cycle_time_squared",
+    "pt_time_squared",
+=======
+    "log_time_hours",
+    "pt_transfer_walk",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # PT access and waiting are service burdens; interchanges are a transfer penalty.
+    x[:, 2, 8] = [
+        float(row["pt_access_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 9] = [
+        float(row["pt_waiting_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 10] = [
+        float(row["pt_n_interchanges"]) for row in rows
+    ]
+
+    # Shared curvature permits diminishing disutility for longer journeys.
+    x[:, :, 11] = np.column_stack([
+        (float(row[f"time_{mode}_min"]) / 60.0) ** 2
+        for mode in MODES
+        for row in rows
+    ]).reshape(4, n).T
+
+    # Alternative-specific time curvature complements the shared curve.
+    x[:, 1, 24] = [
+        (float(row["time_cycle_min"]) / 60.0) ** 2 for row in rows
+    ]
+    x[:, 2, 25] = [
+        (float(row["time_pt_min"]) / 60.0) ** 2 for row in rows
+    ]
+
+    # Distance can make cycling relatively less attractive.
+    x[:, 1, 12] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+
+    # Household car access and license are alternative-specific utility shifts.
+    x[:, 3, 13] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, 14] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, 15] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+
+    # Basic demographic and purpose-specific heterogeneity.
+    x[:, 1, 16] = [
+        float(row["female"]) for row in rows
+    ]
+    x[:, 3, 17] = [
+        float(row["age"]) / 50.0 for row in rows
+    ]
+    x[:, 3, 18] = [
+        float(row["purpose_B"]) for row in rows
+    ]
+    x[:, 3, 19] = [
+        float(row["purpose_HBW"]) for row in rows
+    ]
+
+    # Time-of-day indicators are derived from the supplied linear clock field.
+    x[:, 2, 20] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 3, 21] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+
+    # License may affect the relative appeal of transit and cycling.
+    x[:, 2, 22] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 1, 23] = [
+        float(row["driving_license"]) for row in rows
+    ]
+=======
+    # PT-specific access, waiting, and interchange burdens.
+    x[:, 2, 8] = [
+        float(row["pt_access_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 9] = [
+        float(row["pt_waiting_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 10] = [
+        float(row["pt_n_interchanges"]) for row in rows
+    ]
+
+    # Shared concave transform allows diminishing marginal time disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    # PT transfer walking contributes service burden beyond total journey time.
+    x[:, 2, 12] = [
+        float(row["pt_transfer_walking_time_min"]) / 60.0
+        for row in rows
+    ]
+>>>>>>> REPLACE

@@ -1,0 +1,141 @@
+<design_rationale>
+- Keep reference-coded constants and shared time/cost sensitivities, while adding targeted transit-service and access interactions.
+- Separate transit access, waiting, and interchange burdens from total PT time; include license and car-ownership effects where they may shift mode preferences.
+- These interpretable terms may improve fit, but their validation benefit and stability are uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "log_time_hours",
+]
+=======
+    "log_time_hours",
+    "pt_access_time",
+    "pt_wait_time",
+    "pt_interchanges",
+    "cycle_distance",
+    "car_license",
+    "car_ownership_car",
+    "car_ownership_pt",
+    "female_cycle",
+    "age_car",
+    "business_car",
+    "commute_car",
+    "peak_pt",
+    "peak_car",
+    "license_pt",
+    "license_cycle",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    n = len(rows)
+    x = np.zeros((n, 4, len(FEATURE_NAMES)), dtype=float)
+=======
+    n = len(rows)
+    k = len(FEATURE_NAMES)
+    x = np.zeros((n, 4, k), dtype=float)
+    col = {name: i for i, name in enumerate(FEATURE_NAMES)}
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Alternative-specific constants; ASC_walk is fixed to zero.
+    x[:, 1, 0] = 1.0
+    x[:, 2, 1] = 1.0
+    x[:, 3, 2] = 1.0
+=======
+    # Alternative-specific constants; ASC_walk is fixed to zero.
+    x[:, 1, col["ASC_cycle"]] = 1.0
+    x[:, 2, col["ASC_pt"]] = 1.0
+    x[:, 3, col["ASC_car"]] = 1.0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 3] = [
+=======
+        x[:, alternative, col["beta_time_per_hour"]] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 4] = [
+=======
+        x[:, alternative, col["beta_cost"]] = [
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+=======
+        (1, "cycle", col["cycle_time_deviation"]),
+        (2, "pt", col["pt_time_deviation"]),
+        (3, "car", col["car_time_deviation"]),
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    return x
+=======
+        x[:, alternative, col["log_time_hours"]] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    # Transit service components and interchange penalty.
+    x[:, 2, col["pt_access_time"]] = [
+        float(row["pt_access_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, col["pt_wait_time"]] = [
+        float(row["pt_waiting_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, col["pt_interchanges"]] = [
+        float(row["pt_n_interchanges"]) for row in rows
+    ]
+
+    # Mode access and observed preference heterogeneity.
+    x[:, 1, col["cycle_distance"]] = [
+        float(row["distance"]) / 1000.0 for row in rows
+    ]
+    x[:, 3, col["car_license"]] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 3, col["car_ownership_car"]] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 2, col["car_ownership_pt"]] = [
+        float(row["car_ownership"]) for row in rows
+    ]
+    x[:, 1, col["female_cycle"]] = [
+        float(row["female"]) for row in rows
+    ]
+    x[:, 3, col["age_car"]] = [
+        float(row["age"]) / 50.0 for row in rows
+    ]
+    x[:, 3, col["business_car"]] = [
+        float(row["purpose_B"]) for row in rows
+    ]
+    x[:, 3, col["commute_car"]] = [
+        float(row["purpose_HBW"]) for row in rows
+    ]
+
+    # A broad commute-period indicator from the supplied clock field.
+    x[:, 2, col["peak_pt"]] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 3, col["peak_car"]] = [
+        float(6.0 <= float(row["start_time_linear"]) < 10.0)
+        for row in rows
+    ]
+    x[:, 2, col["license_pt"]] = [
+        float(row["driving_license"]) for row in rows
+    ]
+    x[:, 1, col["license_cycle"]] = [
+        float(row["driving_license"]) for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

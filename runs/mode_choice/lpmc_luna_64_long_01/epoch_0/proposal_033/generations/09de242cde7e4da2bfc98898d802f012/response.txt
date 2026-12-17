@@ -1,0 +1,66 @@
+<design_rationale>
+- Add one shared squared travel-time feature across all four alternatives, preserving the existing linear time terms and alternative constants.
+- This allows marginal time disutility to vary with trip duration without adding mode-specific coefficients; curvature may be weak or noisy in this sample.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+]
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+>>>>>>> REPLACE
+ ભાષ<design_rationale>
+- Add one shared squared travel-time feature across all four alternatives, retaining the existing linear time terms and alternative constants.
+- This may capture duration-dependent time disutility with just one additional coefficient; the benefit is uncertain if curvature is weak or noisy.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+]
+=======
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            out[i, alt, col] = -number(row, key) / 60.0
+=======
+        for alt, key, col in (
+            (0, "time_walk_min", 3),
+            (1, "time_cycle_min", 4),
+            (2, "time_pt_min", 5),
+            (3, "time_car_min", 6),
+        ):
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+>>>>>>> REPLACE

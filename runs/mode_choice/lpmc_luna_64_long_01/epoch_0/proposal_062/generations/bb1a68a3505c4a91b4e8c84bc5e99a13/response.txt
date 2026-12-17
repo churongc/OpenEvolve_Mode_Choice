@@ -1,0 +1,8 @@
+<design_rationale>
+- Add purpose-specific walk and cycle constants for the omitted NHBO category, complementing the existing purpose effects for other modes.
+- These terms let baseline mode preference vary by trip purpose; benefit is a hypothesis and may be limited if purpose categories are sparse.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

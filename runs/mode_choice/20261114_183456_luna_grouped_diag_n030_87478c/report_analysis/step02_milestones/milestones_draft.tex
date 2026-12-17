@@ -1,0 +1,26 @@
+% Requires \usepackage{booktabs,tabularx}.
+% A two-column paper can use table* instead of table.
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{lXrrr}
+\toprule
+Stage & Utility specification & $K$ & Val. NLL & Acc. (\%) \\
+\midrule
+Baseline & Shared time and cost; three ASCs & 5 & 0.9191 & 59.89 \\
+Proposal 1 & Mode-specific time; shared cost; three ASCs & 8 & 0.8530 & 61.90 \\
+Proposal 6 & Mode-specific time and PT access/wait terms & 10 & 0.8479 & 61.94 \\
+Proposal 8 & Proposal 6 specification + car license/ownership terms & 13 & 0.7094 & 72.78 \\
+Proposal 14 & Proposal 8 specification + shared log-time term & 14 & 0.7084 & 72.64 \\
+\bottomrule
+\end{tabularx}
+\caption{Selected milestones from one search on a fixed household-grouped split.
+All coefficients are fitted on training data; metrics use the same validation set.
+$K$ is the number of declared coefficients and equals the effective rank for these models.
+Rows are chronological milestones, not a claim of consecutive parent--child lineage.
+The final model is selected by validation NLL. This is a post-hoc candidate comparison,
+not a preregistered ablation study.}
+\label{tab:search-milestones}
+\end{table}
+
+The largest observed improvement among these milestones coincided with adding car-specific license and household car-ownership category indicators (proposals 6 and 8): validation NLL decreased from 0.8479 to 0.7094, and accuracy increased by 10.84 percentage points. Adding a shared log-time term in the final correctly implemented specification further reduced NLL to 0.7084, while accuracy decreased slightly. Thus, the observed gains involve both predictor inclusion and functional-form changes; they should not be attributed entirely to nonlinear time transformations. These single-run comparisons do not identify individual feature contributions or establish the causal effectiveness of diagnostic feedback.

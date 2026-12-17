@@ -1,0 +1,36 @@
+<design_rationale>
+- Preserve the converged constants, mode-specific linear times, and PT access refinement.
+- Add mode-specific log-time terms to allow diminishing marginal time disutility; total time remains represented by the linear terms.
+- This flexible curve may improve fit, but its benefit and stability are uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_car",
+    "pt_access_time_hours",
+]
+=======
+    "beta_cost_car",
+    "pt_access_time_hours",
+    "beta_log_time",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific time coefficients and a shared cost coefficient.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3 + alternative] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        if mode == "pt":
+=======
+    # Mode-specific linear and log time effects; cost placeholders are omitted.
+    for alternative, mode in enumerate(MODES):
+        hours = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 10] = np.log1p(hours)
+        if mode == "pt":
+>>>>>>> REPLACE

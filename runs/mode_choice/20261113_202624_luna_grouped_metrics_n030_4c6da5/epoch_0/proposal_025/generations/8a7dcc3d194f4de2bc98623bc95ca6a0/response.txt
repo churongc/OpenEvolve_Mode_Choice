@@ -1,0 +1,74 @@
+<design_rationale>
+- Preserve the converged constants and shared/mode-specific time and cost terms.
+- Replace the redundant time-deviation plus shared-log construction with shared linear and concave time, then add PT service components: access, waiting, interchanges, and transfer walking.
+- PT components may capture journey burdens not represented by total time; their correlated effects could limit identification or validation gains.
+</design_rationale><design_rationale>
+- Retain the constants and shared time and cost effects, plus shared log-time curvature.
+- Replace mode-specific time deviations with PT access, waiting, interchange, and transfer-walking burdens.
+- These terms may capture transit inconvenience beyond total time, though correlation among time measures could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation",
+    "log_time_hours",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "log_time_hours",
+    "pt_access_time",
+    "pt_waiting_time",
+    "pt_interchanges",
+    "pt_transfer_walking_time",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Mode-specific deviations from the shared time sensitivity.
+    for alternative, mode, column in (
+        (1, "cycle", 5),
+        (2, "pt", 6),
+        (3, "car", 7),
+    ):
+        x[:, alternative, column] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 8] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+=======
+    # Shared concave time transform permits diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 5] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+
+    # PT-specific service burdens beyond total journey time.
+    for column, field, scale in (
+        (6, "pt_access_time_min", 60.0),
+        (7, "pt_waiting_time_min", 60.0),
+        (8, "pt_n_interchanges", 1.0),
+        (9, "pt_transfer_walking_time_min", 60.0),
+    ):
+        x[:, 2, column] = [
+            float(row[field]) / scale for row in rows
+        ]
+>>>>>>> REPLACE

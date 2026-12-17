@@ -1,0 +1,22 @@
+<design_rationale>
+- Add PT-only waiting-time disutility alongside total PT time.
+- This lets the model distinguish waiting from other travel time; the added term may be correlated with total time, so its validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "travel_time_hours_squared",
+    "pt_waiting_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 38] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

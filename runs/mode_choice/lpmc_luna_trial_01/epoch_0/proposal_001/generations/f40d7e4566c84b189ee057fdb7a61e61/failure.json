@@ -1,0 +1,7 @@
+{
+  "exception_type": "SubscriptionError",
+  "reason": "Pi subscription request failed (provider_error)",
+  "stage": null,
+  "details": {},
+  "recorded_at": "2026-11-11T22:07:50.666185+00:00"
+}

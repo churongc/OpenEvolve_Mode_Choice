@@ -1,0 +1,48 @@
+<design_rationale>
+- Align each feature assignment with its declared name; the current cost terms overwrite the shared log-time column, shifting later terms.
+- Preserve the 14-feature structure and shared PT/car cost coefficient. This restores the intended interpretable design; predictive benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    # Mode-specific linear time effects; placeholder walk/cycle costs are omitted.
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours)
+
+    for i, row in enumerate(rows):
+        x[i, 2, 8] = float(row["cost_pt"])
+        x[i, 3, 8] = float(row["cost_car"])
+        x[i, 2, 9] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 12] = float(ownership >= 1)
+        x[i, 3, 13] = float(ownership >= 2)
+=======
+    # Mode-specific linear time effects; placeholder walk/cycle costs are omitted.
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours)
+
+    for alternative, mode in ((2, "pt"), (3, "car")):
+        x[:, alternative, 8] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+
+    for i, row in enumerate(rows):
+        x[i, 2, 9] = float(row["pt_access_time_min"]) / 60.0
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+        ownership = float(row["car_ownership"])
+        x[i, 3, 12] = float(ownership >= 1)
+        x[i, 3, 13] = float(ownership >= 2)
+>>>>>>> REPLACE

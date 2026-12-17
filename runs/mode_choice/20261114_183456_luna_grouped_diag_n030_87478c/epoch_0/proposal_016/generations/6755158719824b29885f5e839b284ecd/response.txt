@@ -1,0 +1,9 @@
+<design_rationale>
+- Add interpretable purpose-specific alternative constants using shared coefficients and zero entries elsewhere.
+- Purpose may explain systematic mode preference beyond time, cost, and car access; sparse dummies limit unnecessary complexity.
+- Keep existing time and car terms unchanged; added terms may offer little benefit if purpose effects are weak.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE

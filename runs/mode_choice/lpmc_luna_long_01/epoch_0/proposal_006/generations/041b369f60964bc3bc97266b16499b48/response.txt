@@ -1,0 +1,96 @@
+<design_rationale>
+- Replace two weaker demographic interactions with car fuel-type utility indicators, using petrol as the omitted reference.
+- Keep the existing shared-coefficient MNL structure and feature count; fuel indicators may capture differences in car attractiveness across vehicle types.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "female_cycle",
+    "female_pt",
+    "female_car",
+    "driving_license_car",
+    "car_ownership_car",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "age_car",
+=======
+    "fueltype_Average_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "driving_license_car",
+    "car_ownership_car",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "age_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        female = number(row, "female")
+        out[i, 1, 24] = female
+        out[i, 2, 25] = female
+        out[i, 3, 26] = female
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 30] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        for j, key in enumerate(
+            ("fueltype_Average", "fueltype_Diesel", "fueltype_Hybrid")
+        ):
+            out[i, 3, 24 + j] = number(row, key)
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 30] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 3, 31] = number(row, "age") / 100.0
+>>>>>>> REPLACE
+});
+
+</final> 
+ETwitter
+We need patch format exact, weird ending. We complied names 32? replaced 3 female with 3 fuel, yes. But female_car lost too. Fine. extra `});` erroneous final should not include. Must output only patch.<design_rationale>
+- Replace the three gender-by-mode terms with car fuel-type indicators, omitting petrol as the reference.
+- This preserves the feature count and shared-coefficient MNL structure; fuel type may explain variation in car utility.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "female_cycle",
+    "female_pt",
+    "female_car",
+    "driving_license_car",
+    "car_ownership_car",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "age_car",
+=======
+    "fueltype_Average_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "driving_license_car",
+    "car_ownership_car",
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+    "age_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        female = number(row, "female")
+        out[i, 1, 24] = female
+        out[i, 2, 25] = female
+        out[i, 3, 26] = female
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 30] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 3, 31] = number(row, "age") / 100.0
+=======
+        for j, key in enumerate(
+            ("fueltype_Average", "fueltype_Diesel", "fueltype_Hybrid")
+        ):
+            out[i, 3, 24 + j] = number(row, key)
+        out[i, 3, 27] = number(row, "driving_license")
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 30] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 3, 31] = number(row, "age") / 100.0
+>>>>>>> REPLACE

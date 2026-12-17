@@ -1,0 +1,40 @@
+{
+  "code_sha256": "0e8c2558ee8c4ea04092fc21402a0bcfd9d767046ffa3e8550c5f2f4d4a18c1f",
+  "seeds": [
+    42
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "beta_log_time"
+  ],
+  "parameters": [
+    -4.48494386647079,
+    -0.8610648057823167,
+    -1.9702649707049023,
+    2.156190936820823,
+    -0.14415784502767168,
+    -13.772859505799394
+  ],
+  "iterations": 24,
+  "train": {
+    "n": 43812,
+    "mean_nll": 0.9004614644598141,
+    "accuracy": 0.611179585501689
+  },
+  "validation": {
+    "n": 10954,
+    "mean_nll": 0.8950836427812098,
+    "accuracy": 0.6098228957458462
+  },
+  "reference_validation": {
+    "n": 10954,
+    "mean_nll": 0.9148805993420344,
+    "accuracy": 0.6010589738908162
+  },
+  "combined_score": 0.5054688805723591
+}

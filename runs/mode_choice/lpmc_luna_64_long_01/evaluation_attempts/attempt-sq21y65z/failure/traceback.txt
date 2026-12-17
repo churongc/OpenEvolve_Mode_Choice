@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/attempts.py", line 30, in record_call
+    result = call()
+             ^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/attempts.py", line 95, in call
+    metrics, details = self.evaluator.evaluate(code, seeds)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/evolve_harness/evaluator.py", line 70, in evaluate
+    else _EVALUATOR.evaluate(source, seeds))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/mode_choice/lpmc_problem/problem.py", line 37, in evaluate
+    theta, iterations = fit(x_train, train_y)
+                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mode_choice/projects/cse595-evolve/mode_choice/lpmc_problem/core.py", line 107, in fit
+    raise InvalidCandidate("MNL fitting did not converge", stage="fit")
+evolve_harness.problem.InvalidCandidate: MNL fitting did not converge

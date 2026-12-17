@@ -1,0 +1,15 @@
+﻿feature,coefficient
+ASC_cycle,-5.341687748593814
+ASC_pt,-2.5398804135004385
+ASC_car,-5.241875080130105
+beta_time_walk_per_hour,-1.0695017900265957
+beta_time_cycle_per_hour,2.51513905262052
+beta_time_pt_per_hour,4.7875165911160185
+beta_time_car_per_hour,2.0292316824753667
+beta_time_log,-12.18492889484286
+beta_cost_pt_car,-0.14992100765343394
+beta_pt_access_hour,-1.9216729315864067
+beta_pt_wait_hour,-3.0761617802995374
+car_license,0.848317884731822
+car_ownership_any,2.4561608960616974
+car_ownership_two_plus,0.6366385114221745

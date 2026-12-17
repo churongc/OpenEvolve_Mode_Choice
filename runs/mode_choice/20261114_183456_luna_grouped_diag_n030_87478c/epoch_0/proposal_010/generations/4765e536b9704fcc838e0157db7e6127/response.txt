@@ -1,0 +1,35 @@
+<design_rationale>
+- Retain the stable, interpretable mode-specific linear time and cost structure, and add a shared nonlinear time term for diminishing marginal disutility.
+- A squared log-time feature gives the model a parsimonious curvature option while preserving one coefficient shared across modes; its predictive value is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_time_car_per_hour",
+    "beta_cost_pt_car",
+=======
+    "beta_time_car_per_hour",
+    "beta_time_squared_log",
+    "beta_cost_pt_car",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+
+    for alternative, mode in ((2, "pt"), (3, "car")):
+=======
+    for alternative, mode in enumerate(MODES):
+        hours = np.array(
+            [float(row[f"time_{mode}_min"]) / 60.0 for row in rows],
+            dtype=float,
+        )
+        x[:, alternative, 3 + alternative] = hours
+        x[:, alternative, 7] = np.log1p(hours) ** 2
+
+    for alternative, mode in ((2, "pt"), (3, "car")):
+>>>>>>> REPLACE
+

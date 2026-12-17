@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-1jkvsgeo",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:37:49.382592+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5654151113633299,
+      "feature_count": 38.0
+    },
+    "details": {
+      "evaluation": "a9a0e9a27542f8ef-acddaa6cc5df44e2ba57a5d358404025"
+    }
+  }
+}

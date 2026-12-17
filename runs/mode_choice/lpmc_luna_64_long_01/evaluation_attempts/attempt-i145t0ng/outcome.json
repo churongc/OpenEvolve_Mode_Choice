@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-i145t0ng",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:50:49.960902+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5663122104788864,
+      "feature_count": 39.0
+    },
+    "details": {
+      "evaluation": "e4aa6aa36a3a9e9f-3e150570d9324516bf3252df5836d467"
+    }
+  }
+}

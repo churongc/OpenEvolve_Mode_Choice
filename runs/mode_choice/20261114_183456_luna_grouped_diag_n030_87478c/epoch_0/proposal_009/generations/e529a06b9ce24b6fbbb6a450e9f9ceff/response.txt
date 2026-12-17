@@ -1,0 +1,40 @@
+<design_rationale>
+- Preserve the stable alternative constants and mode-specific linear time effects.
+- Add a shared PT rail-time refinement: rail time is part of total PT time, so this estimates relative sensitivity without introducing several correlated PT components.
+- Retain supported PT and car cost terms; the rail refinement’s validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "beta_cost_pt",
+    "beta_cost_car",
+]
+=======
+    "beta_cost_pt",
+    "beta_cost_car",
+    "pt_rail_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    return x
+=======
+        elif mode == "car":
+            x[:, alternative, 8] = [
+                float(row["cost_car"])
+                for row in rows
+            ]
+
+    # Rail time refines the PT total-time effect.
+    x[:, 2, 9] = [
+        float(row["pt_rail_time_min"]) / 60.0
+        for row in rows
+    ]
+
+    return x
+>>>>>>> REPLACE

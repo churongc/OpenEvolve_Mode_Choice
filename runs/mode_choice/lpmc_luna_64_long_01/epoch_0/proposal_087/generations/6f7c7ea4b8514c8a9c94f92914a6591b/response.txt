@@ -1,0 +1,22 @@
+<design_rationale>
+- Preserve the existing time, cost, and alternative-constant structure; add one shared age effect for cycle utility.
+- This tests whether age-related cycling preference improves fit beyond the existing car-age term; benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "travel_time_hours_squared",
+    "age_cycle",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 1, 38] = number(row, "age") / 100.0
+        out[i, 3, 32] = number(row, "fueltype_Diesel")
+>>>>>>> REPLACE

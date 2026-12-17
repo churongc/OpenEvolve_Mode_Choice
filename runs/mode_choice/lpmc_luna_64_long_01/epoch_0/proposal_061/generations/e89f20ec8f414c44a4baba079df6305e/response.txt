@@ -1,0 +1,23 @@
+<design_rationale>
+- Replace the generic squared total-time term with alternative-specific squared time terms, allowing nonlinear time sensitivity to differ by mode.
+- This is a focused extension of the existing time specification; it may capture mode-specific curvature, though additional parameters could overfit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "walk_time_hours_squared",
+    "cycle_time_hours_squared",
+    "pt_time_hours_squared",
+    "car_time_hours_squared",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            out[i, alt, col] = -hours
+            out[i, alt, 37 + alt] = hours * hours
+>>>>>>> REPLACE

@@ -1,0 +1,43 @@
+{
+  "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5",
+  "manifest_file": "manifest.json",
+  "completed_proposals": 26,
+  "validation_seed": 68,
+  "evaluation_context": {
+    "seeds": [
+      68
+    ],
+    "sample_index": 26,
+    "proposal_index": 26,
+    "league_key": null,
+    "problem": "mode_choice.lpmc_problem.problem:PROBLEM",
+    "manifest_sha256": "8db2270cef0edda51145c30ef31b01bdc5fcd7e332aa51572f82f738b71884a5"
+  },
+  "program_order": [
+    "38638c76-c092-40ec-bfdc-70e4d8006475",
+    "fcd47467-c506-45ae-b0a8-9d5575139121",
+    "08f7f49e-355d-4211-8d5f-79ab2c7ab8d4",
+    "46f3196c-6bc3-4704-b4ca-2a166bbe44c3",
+    "ef2d6e2f-73a4-4d9b-9f55-5cefa9e1ce47",
+    "ba0252cf-8300-4b5b-87a6-fb007c7cd3fd",
+    "7d1e8711-7f7d-4078-80bf-83b816f8de3c",
+    "10480923-dd61-4139-815e-eb84958a418a",
+    "59652985-f460-418d-a10d-4624834761f0",
+    "7f1f9b51-7d76-4c24-8ab8-bb5a99c8e55d"
+  ],
+  "files": {
+    "database/metadata.json": "14183eee3a98284348ed4c2835218f34206b1336f8e8f378daf730b87f044949",
+    "database/programs/08f7f49e-355d-4211-8d5f-79ab2c7ab8d4.json": "d51b25bbfaf9ab60da9caf77b40877cff73b18cd887a6f22e94f653a362668e7",
+    "database/programs/10480923-dd61-4139-815e-eb84958a418a.json": "1133d1adf2b80705fde4fcb71ab2905cfd2ede3382b8b5267a2b3c6d840d5207",
+    "database/programs/38638c76-c092-40ec-bfdc-70e4d8006475.json": "52e52857e148727bc242d793ab7c18efafb36d895281c51e4895c1a9f79e0bec",
+    "database/programs/46f3196c-6bc3-4704-b4ca-2a166bbe44c3.json": "ef116128bec287175ed4c0e4d6a0860ac7cff922c4102cf757fec2d88e6409fc",
+    "database/programs/59652985-f460-418d-a10d-4624834761f0.json": "ba0dd888ad4e743beb46cefbb23ff9a56f9b9973b4bec6d7b3c40569098a85ca",
+    "database/programs/7d1e8711-7f7d-4078-80bf-83b816f8de3c.json": "75bddcd631f6bb949a23ee1a47867e098ff18e9a83766c293cea8c278eef4572",
+    "database/programs/7f1f9b51-7d76-4c24-8ab8-bb5a99c8e55d.json": "dba4923a46701de9206281a89a6581365a0120995b9e2836acaede680bdf7cdd",
+    "database/programs/ba0252cf-8300-4b5b-87a6-fb007c7cd3fd.json": "b6adaae2cdfc7d1f5a9cd5250dd5f9e3073bdeb7bf23634d2716c6d04e3a395e",
+    "database/programs/ef2d6e2f-73a4-4d9b-9f55-5cefa9e1ce47.json": "a84037de2a90cdb7bc9c3ce739ebadd76f1d21f95dbcdbd32695507ce6eeb0f6",
+    "database/programs/fcd47467-c506-45ae-b0a8-9d5575139121.json": "e870e72a0753f84f8cde55ec3c86c3d09e2449fab18f384eed01be483702ff90",
+    "initial_policy.py": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c",
+    "shortlist/f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c.py": "f11ce746ae2093be0011841a963892994b2a2b6c052609ea86251c249711e07c"
+  }
+}

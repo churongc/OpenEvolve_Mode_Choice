@@ -1,0 +1,33 @@
+<design_rationale>
+- Retain the existing mode-specific times, costs, constants, and demographic/purpose terms.
+- Add PT waiting-time and interchange terms so the model can learn whether these components carry extra disutility beyond total PT time.
+- These correlated terms may help capture differences in perceived travel time, though their benefit depends on the data.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_car",
+    "age_car",
+]
+=======
+    "start_time_car",
+    "age_car",
+    "pt_waiting_time_hours",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 2, 32] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 33] = -number(row, "pt_n_interchanges")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

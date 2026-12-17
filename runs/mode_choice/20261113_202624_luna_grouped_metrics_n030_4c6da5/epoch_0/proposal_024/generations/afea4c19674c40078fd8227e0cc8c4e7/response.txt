@@ -1,0 +1,26 @@
+<design_rationale>
+- Replace the correlated PT rail/bus components with a PT-specific time deviation from the shared time effect.
+- This preserves a simple mode-specific sensitivity while avoiding duplicate decompositions of total PT time; validation benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_rail_time",
+    "pt_bus_time",
+=======
+    "pt_time_deviation",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # PT in-vehicle stages may have different time sensitivities.
+    x[:, 2, 22] = [
+        float(row["pt_rail_time_min"]) / 60.0 for row in rows
+    ]
+    x[:, 2, 23] = [
+        float(row["pt_bus_time_min"]) / 60.0 for row in rows
+    ]
+=======
+    # PT-specific deviation lets its total-time sensitivity differ from shared.
+    x[:, 2, 22] = [
+        float(row["time_pt_min"]) / 60.0 for row in rows
+    ]
+>>>>>>> REPLACE

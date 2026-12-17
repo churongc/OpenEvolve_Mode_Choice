@@ -1,0 +1,91 @@
+{
+  "code_sha256": "a3f4169d4747becdcb93c3d69e39adfe216f1387f80ef88b5849a1c16ce9748f",
+  "seeds": [
+    43
+  ],
+  "seed_semantics": "fixed_split_no_independent_repetitions",
+  "feature_names": [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+    "cycle_time_deviation",
+    "pt_time_deviation",
+    "car_time_deviation"
+  ],
+  "parameters": [
+    -4.83922187216983,
+    -2.4425887968177107,
+    -1.9914603771747714,
+    -8.452522754512207,
+    -0.1557617543567987,
+    3.258479195783934,
+    5.262392560714388,
+    2.542562503599269
+  ],
+  "iterations": 7,
+  "fit": {
+    "solver_version": "qr_newton_lbfgs_v4",
+    "declared_features": 8,
+    "zero_or_common_columns": [],
+    "dependent_columns": [],
+    "effective_rank": 8,
+    "gradient_tolerance": 1e-06,
+    "attempts": [
+      {
+        "method": "damped_newton",
+        "stop_reason": "gradient_tolerance",
+        "iterations": 7,
+        "gradient_inf_norm": 1.9092977611072646e-07
+      }
+    ],
+    "iterations": 7,
+    "train_mean_nll": 0.8572991207385826,
+    "gradient_inf_norm": 1.7123067976595754e-12,
+    "elapsed_seconds": 0.3808820340054808,
+    "stability": {
+      "status": "no_warning_detected",
+      "warnings": [],
+      "refinement_steps": 1,
+      "stop_reason": "tight_gradient",
+      "coordinate_system": "training_QR_coordinates",
+      "parameter_relative_change": 8.61760337150705e-06,
+      "max_training_probability_change": 3.587377497810129e-06,
+      "training_nll_reduction": 4.4183545711007355e-12,
+      "min_hessian_eigenvalue": 0.0004167523460552536,
+      "max_hessian_eigenvalue": 0.33471816913820146,
+      "interpretation": "Heuristic stability diagnostics; finite-MLE existence not certified"
+    },
+    "numerical_converged": true,
+    "fit_status": "numerically_converged_no_warning",
+    "converged": true
+  },
+  "behavior_diagnostics": {
+    "status": "disabled"
+  },
+  "feedback": "Validation NLL=0.852957; accuracy=0.6190; reference NLL=0.919124; train NLL=0.857299.\nColumns=8; effective rank=8; zero/common indices=[]; dependent indices=[].\nFit status=numerically_converged_no_warning; gradient norm=1.71e-12.\nFit stability warnings=none detected. Passing a gradient check does not certify finite-MLE existence or coefficient identification.",
+  "feedback_mode": "metrics",
+  "data_identity": {
+    "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+    "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af"
+  },
+  "training_prediction_fingerprint": "8bd6ed79dbd01c42615778f6c84a20f530e9f2e055561a75ef29304c85619d6d",
+  "fingerprint_rule": "SHA256 of training probabilities rounded to 8 decimals; equality on these rows only",
+  "train": {
+    "n": 43723,
+    "mean_nll": 0.8572991207385826,
+    "accuracy": 0.6226471193650939
+  },
+  "validation": {
+    "n": 11043,
+    "mean_nll": 0.852956985498368,
+    "accuracy": 0.6190346826043648
+  },
+  "reference_validation": {
+    "n": 11043,
+    "mean_nll": 0.9191243146008145,
+    "accuracy": 0.5989314497871955
+  },
+  "combined_score": 0.5186693830296452
+}

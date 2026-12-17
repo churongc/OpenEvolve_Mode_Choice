@@ -1,0 +1,7 @@
+{
+  "stage": "paused",
+  "epoch": 0,
+  "iteration": 9,
+  "completed_proposals": 9,
+  "reason": "Cooperative pause at a completed proposal boundary"
+}

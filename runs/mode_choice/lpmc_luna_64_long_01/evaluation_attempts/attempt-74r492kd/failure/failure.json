@@ -1,0 +1,7 @@
+{
+  "exception_type": "InvalidCandidate",
+  "reason": "MNL fitting did not converge",
+  "stage": "fit",
+  "details": {},
+  "recorded_at": "2026-11-11T22:32:52.987040+00:00"
+}

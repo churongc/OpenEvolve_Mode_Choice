@@ -1,0 +1,28 @@
+<design_rationale>
+- Keep the established shared linear time and mode-specific deviations, but replace the car-only quadratic with a shared concave log-time basis.
+- Shared curvature can capture diminishing time disutility across modes without a separate curvature coefficient for each alternative; validation benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges",
+    "time_squared_shared",
+    "cycling_distance",
+=======
+    "pt_interchanges",
+    "log_time_hours_shared",
+    "cycling_distance",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # A modest curvature basis lets the car time penalty flatten on long trips.
+    x[:, 3, 11] = [
+        (float(row["time_car_min"]) / 60.0) ** 2 for row in rows
+    ]
+=======
+    # Shared concave time basis allows diminishing marginal disutility.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 11] = [
+            np.log1p(float(row[f"time_{mode}_min"]) / 60.0)
+            for row in rows
+        ]
+>>>>>>> REPLACE

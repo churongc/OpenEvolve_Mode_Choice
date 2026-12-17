@@ -1,0 +1,111 @@
+{
+  "assessment_sha256": "d2816c1795e4cfb1f49363714b2b5695e514a555e3d5019f4ef0c6d7f57cbad1",
+  "selected_source_sha256": "bc55a65963fe376c99c55f906d322a022ad8561ba6912bba2c77ce483f8e1bb0",
+  "data_sha256": "f4c574b261c6d9c2a419584e9d5c1372d4d6abf1b0b715507a91dc08f52cd218",
+  "splits_sha256": "26c466dd6e2eb7c58ed111e812696469c9f6c6bb5ce8bc4a6037756baad5f2af",
+  "coefficients": [
+    {
+      "feature": "ASC_cycle",
+      "coefficient": -5.341687748593814
+    },
+    {
+      "feature": "ASC_pt",
+      "coefficient": -2.5398804135004385
+    },
+    {
+      "feature": "ASC_car",
+      "coefficient": -5.241875080130105
+    },
+    {
+      "feature": "beta_time_walk_per_hour",
+      "coefficient": -1.0695017900265957
+    },
+    {
+      "feature": "beta_time_cycle_per_hour",
+      "coefficient": 2.51513905262052
+    },
+    {
+      "feature": "beta_time_pt_per_hour",
+      "coefficient": 4.7875165911160185
+    },
+    {
+      "feature": "beta_time_car_per_hour",
+      "coefficient": 2.0292316824753667
+    },
+    {
+      "feature": "beta_time_log",
+      "coefficient": -12.18492889484286
+    },
+    {
+      "feature": "beta_cost_pt_car",
+      "coefficient": -0.14992100765343394
+    },
+    {
+      "feature": "beta_pt_access_hour",
+      "coefficient": -1.9216729315864067
+    },
+    {
+      "feature": "beta_pt_wait_hour",
+      "coefficient": -3.0761617802995374
+    },
+    {
+      "feature": "car_license",
+      "coefficient": 0.848317884731822
+    },
+    {
+      "feature": "car_ownership_any",
+      "coefficient": 2.4561608960616974
+    },
+    {
+      "feature": "car_ownership_two_plus",
+      "coefficient": 0.6366385114221745
+    }
+  ],
+  "development_time_diagnostics": [
+    {
+      "mode": "walk",
+      "n": 54766,
+      "min_minutes": 1.5166666800000002,
+      "max_minutes": 556.69999998,
+      "p05_minutes": 9.25000002,
+      "p95_minutes": 212.11666668,
+      "stationary_point_minutes": null,
+      "positive_time_slope_rows": 0,
+      "positive_time_slope_pct": 0.0
+    },
+    {
+      "mode": "cycle",
+      "n": 54766,
+      "min_minutes": 0.36666666,
+      "max_minutes": 183.11666664,
+      "p05_minutes": 3.19999998,
+      "p95_minutes": 67.012499985,
+      "stationary_point_minutes": 230.67805731410513,
+      "positive_time_slope_rows": 0,
+      "positive_time_slope_pct": 0.0
+    },
+    {
+      "mode": "pt",
+      "n": 54766,
+      "min_minutes": 0.43333332,
+      "max_minutes": 163.8,
+      "p05_minutes": 6.51666672,
+      "p95_minutes": 64.18333332,
+      "stationary_point_minutes": 92.7087624191702,
+      "positive_time_slope_rows": 270,
+      "positive_time_slope_pct": 0.493006609940474
+    },
+    {
+      "mode": "car",
+      "n": 54766,
+      "min_minutes": 0.01666668,
+      "max_minutes": 123.64999998,
+      "p05_minutes": 3.06666666,
+      "p95_minutes": 49.77916664999999,
+      "stationary_point_minutes": 300.28204172267874,
+      "positive_time_slope_rows": 0,
+      "positive_time_slope_pct": 0.0
+    }
+  ],
+  "scope": "Saved final coefficients and development predictors only; no fit or test evaluation."
+}

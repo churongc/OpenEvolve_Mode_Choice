@@ -1,0 +1,49 @@
+<design_rationale>
+- Use separate time coefficients for walk, cycle, PT and car, while retaining the reference-coded constants and shared cost coefficient.
+- Mode-specific time sensitivity may better capture distinct tradeoffs; the extra parameters could increase estimation uncertainty.
+</design_rationale>
+
+<<<<<<< SEARCH
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_per_hour",
+    "beta_cost",
+]
+=======
+FEATURE_NAMES = [
+    "ASC_cycle",
+    "ASC_pt",
+    "ASC_car",
+    "beta_time_walk_per_hour",
+    "beta_time_cycle_per_hour",
+    "beta_time_pt_per_hour",
+    "beta_time_car_per_hour",
+    "beta_cost",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    # Shared time and cost coefficients.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 4] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+=======
+    # Mode-specific time coefficients and a shared cost coefficient.
+    for alternative, mode in enumerate(MODES):
+        x[:, alternative, 3 + alternative] = [
+            float(row[f"time_{mode}_min"]) / 60.0
+            for row in rows
+        ]
+        x[:, alternative, 7] = [
+            float(row[f"cost_{mode}"])
+            for row in rows
+        ]
+>>>>>>> REPLACE

@@ -1,0 +1,34 @@
+<design_rationale>
+- Keep the existing mode-specific utilities and add car-specific fuel-type indicators, using the supplied numeric fields.
+- Fuel type may explain car preference beyond ownership and license; the effect is a hypothesis and may be weak if fuel categories are sparse.
+- Preserve the walk reference and existing constants; all added terms are zero outside the car alternative.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_car",
+    "age_car",
+]
+=======
+    "start_time_car",
+    "age_car",
+    "fueltype_Average_car",
+    "fueltype_Diesel_car",
+    "fueltype_Hybrid_car",
+    "fueltype_Petrol_car",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        for col, key in enumerate(
+            ("fueltype_Average", "fueltype_Diesel", "fueltype_Hybrid", "fueltype_Petrol"),
+            start=32,
+        ):
+            out[i, 3, col] = number(row, key)
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

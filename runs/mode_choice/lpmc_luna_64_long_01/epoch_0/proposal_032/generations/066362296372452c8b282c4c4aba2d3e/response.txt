@@ -1,0 +1,24 @@
+<design_rationale>
+- Add a PT-specific waiting-time feature while retaining total PT time, allowing its disutility to differ from in-vehicle time.
+- This may capture waiting’s distinct effect on mode choice; correlated time measures could limit the benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+]
+=======
+    "pt_access_time_hours",
+    "pt_interchanges_tens",
+    "pt_waiting_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

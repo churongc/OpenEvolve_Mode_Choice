@@ -1,0 +1,67 @@
+{
+  "run": "20261114_183456_luna_grouped_diag_n030_87478c",
+  "manifest_sha256": "aa5288cceb0eeccdd33339e9a77639dbfc67b87c082e42cae483e0a0a0a78b89",
+  "rows": [
+    {
+      "proposal": 0,
+      "structure_zh": "共享时间、共享费用、3 个常数项",
+      "structure_en": "Shared time and cost; three ASCs",
+      "declared_features": 5,
+      "effective_rank": 5,
+      "validation_rows": 11043,
+      "validation_nll": 0.9191243146008145,
+      "validation_accuracy_pct": 59.89314497871955,
+      "fit_status": "numerically_converged_no_warning",
+      "source_sha256": "4b52b5abd4b12c94b831601f796f051b7f0dfee38daddcb1c115008d2cfe157e"
+    },
+    {
+      "proposal": 1,
+      "structure_zh": "方式特定时间、共享费用、3 个常数项",
+      "structure_en": "Mode-specific time; shared cost; three ASCs",
+      "declared_features": 8,
+      "effective_rank": 8,
+      "validation_rows": 11043,
+      "validation_nll": 0.8529569854983678,
+      "validation_accuracy_pct": 61.903468260436476,
+      "fit_status": "numerically_converged_no_warning",
+      "source_sha256": "d853eb8076c723a55e09c4fb45acdd96cd8766c8f6db0cceb547b06e337f97cf"
+    },
+    {
+      "proposal": 6,
+      "structure_zh": "方式特定时间＋PT 接驳和等待项",
+      "structure_en": "Mode-specific time and PT access/wait terms",
+      "declared_features": 10,
+      "effective_rank": 10,
+      "validation_rows": 11043,
+      "validation_nll": 0.8479206519680245,
+      "validation_accuracy_pct": 61.93969030154849,
+      "fit_status": "numerically_converged_no_warning",
+      "source_sha256": "80188db4f9d5b224c9e75353482a72b9122ed7fc7d8d8d0266f6e42b0e835441"
+    },
+    {
+      "proposal": 8,
+      "structure_zh": "第 6 轮结构＋汽车驾照和车辆拥有类别项",
+      "structure_en": "Proposal 6 specification + car license/ownership terms",
+      "declared_features": 13,
+      "effective_rank": 13,
+      "validation_rows": 11043,
+      "validation_nll": 0.7093807849225487,
+      "validation_accuracy_pct": 72.77913610431948,
+      "fit_status": "numerically_converged_no_warning",
+      "source_sha256": "ce20c79d1909ce3cf5325bada815abd0ae819f0012d6d11a4921b73e8b1239a4"
+    },
+    {
+      "proposal": 14,
+      "structure_zh": "第 8 轮结构＋共享对数时间项（索引已修正）",
+      "structure_en": "Proposal 8 specification + shared log-time term",
+      "declared_features": 14,
+      "effective_rank": 14,
+      "validation_rows": 11043,
+      "validation_nll": 0.708417405995882,
+      "validation_accuracy_pct": 72.64330345014942,
+      "fit_status": "numerically_converged_no_warning",
+      "source_sha256": "bc55a65963fe376c99c55f906d322a022ad8561ba6912bba2c77ce483f8e1bb0"
+    }
+  ],
+  "scope": "Saved train-fit / validation evidence only; no test read or execution."
+}

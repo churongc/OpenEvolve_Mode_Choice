@@ -1,0 +1,27 @@
+<design_rationale>
+- Retain the existing constants and mode-specific time, cost, purpose, and demographic terms.
+- Add PT waiting-time and interchange disutility as separate PT-only features, capturing burdens that total PT time may not reflect equally.
+- These effects may overlap with PT travel time, so their validation benefit is a hypothesis.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "age_car",
+]
+=======
+    "age_car",
+    "pt_waiting_hours",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 31] = number(row, "age") / 100.0
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+=======
+        out[i, 3, 31] = number(row, "age") / 100.0
+        out[i, 2, 32] = -number(row, "pt_waiting_time_min") / 60.0
+        out[i, 2, 33] = -number(row, "pt_n_interchanges")
+
+    np.clip(out, -1_000_000.0, 1_000_000.0, out=out)
+>>>>>>> REPLACE

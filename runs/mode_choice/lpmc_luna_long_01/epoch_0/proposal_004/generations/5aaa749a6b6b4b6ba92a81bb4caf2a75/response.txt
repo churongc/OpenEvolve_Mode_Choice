@@ -1,0 +1,20 @@
+<design_rationale>
+- Replace the two time-of-day terms with PT-specific access and waiting-time terms.
+- These components may capture different burdens than aggregate PT time; their overlap with it could limit benefit.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "start_time_pt",
+    "start_time_car",
+=======
+    "pt_access_time_hours",
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 2, 29] = number(row, "start_time_linear")
+        out[i, 3, 30] = number(row, "start_time_linear")
+=======
+        out[i, 2, 29] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 30] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

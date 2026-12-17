@@ -1,0 +1,7 @@
+{
+  "exception_type": "RuntimeError",
+  "reason": "LLM generation failed after retries (SubscriptionError); no winner will be published",
+  "stage": null,
+  "details": {},
+  "recorded_at": "2026-11-11T22:07:50.682187+00:00"
+}

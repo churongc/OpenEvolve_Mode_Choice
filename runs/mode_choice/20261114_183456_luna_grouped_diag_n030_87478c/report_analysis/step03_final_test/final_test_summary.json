@@ -1,0 +1,47 @@
+{
+  "assessment_sha256": "d2816c1795e4cfb1f49363714b2b5695e514a555e3d5019f4ef0c6d7f57cbad1",
+  "selection_sha256": "40af7af657ebef09bb4a3d36c8a4ffebbae088e077973e96813724a773016d87",
+  "selected_code_sha256": "bc55a65963fe376c99c55f906d322a022ad8561ba6912bba2c77ce483f8e1bb0",
+  "accuracy_gain_pp": 12.234042553191493,
+  "nll_relative_reduction_pct": 21.12331189415491,
+  "rows": [
+    {
+      "stage": "validation_search",
+      "model": "Simple MNL",
+      "fitted_on": "train",
+      "evaluation_rows": 11043,
+      "declared_features": 5,
+      "mean_nll": 0.9191243146008145,
+      "accuracy_pct": 59.89314497871955
+    },
+    {
+      "stage": "validation_search",
+      "model": "Selected model",
+      "fitted_on": "train",
+      "evaluation_rows": 11043,
+      "declared_features": 14,
+      "mean_nll": 0.708417405995882,
+      "accuracy_pct": 72.64330345014942
+    },
+    {
+      "stage": "test_final",
+      "model": "Simple MNL",
+      "fitted_on": "train_plus_validation",
+      "evaluation_rows": 26320,
+      "declared_features": 5,
+      "mean_nll": 0.9341084535555613,
+      "accuracy_pct": 59.40349544072948
+    },
+    {
+      "stage": "test_final",
+      "model": "Selected model",
+      "fitted_on": "train_plus_validation",
+      "evaluation_rows": 26320,
+      "declared_features": 14,
+      "mean_nll": 0.7367938114813529,
+      "accuracy_pct": 71.63753799392097
+    }
+  ],
+  "final_fit_status": "numerically_converged_no_warning",
+  "scope": "Exports existing assessment only; no model call, refit or test evaluation."
+}

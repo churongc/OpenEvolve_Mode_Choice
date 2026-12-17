@@ -1,0 +1,8 @@
+{
+  "state": "error",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-11T22:07:36.041484+00:00",
+  "finished_at": "2026-11-11T22:07:50.667667+00:00",
+  "exception_type": "SubscriptionError",
+  "model_output_fault": false
+}

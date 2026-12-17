@@ -1,0 +1,24 @@
+<design_rationale>
+- Add cycle-specific interactions for driving-license and car-ownership indicators.
+- These may capture reduced cycling propensity among travelers with easier car access; effects are hypotheses and may be weak or correlated.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+]
+=======
+    "travel_time_hours_squared",
+    "driving_license_cycle",
+    "car_ownership_cycle",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 2, 29] = number(row, "start_time_linear")
+=======
+        out[i, 3, 28] = number(row, "car_ownership")
+        out[i, 1, 38] = number(row, "driving_license")
+        out[i, 1, 39] = number(row, "car_ownership")
+        out[i, 2, 29] = number(row, "start_time_linear")
+>>>>>>> REPLACE

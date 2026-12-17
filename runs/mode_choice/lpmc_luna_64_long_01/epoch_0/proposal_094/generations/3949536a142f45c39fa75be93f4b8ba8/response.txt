@@ -1,0 +1,19 @@
+<design_rationale>
+- Replace the generic squared travel-time term with a PT-specific waiting-time disutility.
+- This keeps the feature count unchanged and may capture waiting’s distinct effect beyond total PT time; validation benefit is uncertain.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "travel_time_hours_squared",
+=======
+    "pt_waiting_time_hours",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+=======
+            out[i, alt, col] = -hours
+
+        out[i, 2, 37] = -number(row, "pt_waiting_time_min") / 60.0
+>>>>>>> REPLACE

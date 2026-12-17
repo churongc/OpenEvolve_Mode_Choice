@@ -1,0 +1,33 @@
+<design_rationale>
+- Retain the established alternative constants and mode-specific time, cost, and demographic terms.
+- Replace the shared squared-time feature, which forces one nonlinear effect across all modes, with separate interpretable PT rail and bus time components.
+- These PT components may capture differences in rail/bus disutility beyond aggregate PT time; benefit is a hypothesis and adds two parameters.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "pt_interchanges_tens",
+    "travel_time_hours_squared",
+]
+=======
+    "pt_interchanges_tens",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+            out[i, alt, 37] = hours * hours
+
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+=======
+            hours = number(row, key) / 60.0
+            out[i, alt, col] = -hours
+
+        out[i, 2, 35] = -number(row, "pt_access_time_min") / 60.0
+        out[i, 2, 36] = -number(row, "pt_n_interchanges") / 10.0
+        out[i, 2, 37] = -number(row, "pt_rail_time_min") / 60.0
+        out[i, 2, 38] = -number(row, "pt_bus_time_min") / 60.0
+>>>>>>> REPLACE

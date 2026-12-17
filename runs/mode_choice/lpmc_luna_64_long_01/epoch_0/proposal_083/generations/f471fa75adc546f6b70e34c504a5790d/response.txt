@@ -1,0 +1,41 @@
+<design_rationale>
+- Retain the existing interpretable alternative-specific structure and replace weak age interactions with PT service components.
+- Model PT access, rail, bus, waiting, and interchange burden separately, while sharing one coefficient per feature across PT utility.
+- This may capture service quality beyond aggregate PT time; correlated components could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+=======
+>>>>>>> REPLACE
+<design_rationale>
+- Replace the age interactions with PT-specific service components, each active only for PT.
+- Separate access, rail, bus, waiting, and interchange burdens may capture differences hidden by total PT time; correlated measures could limit gains.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "fueltype_Petrol_car",
+    "age_cycle",
+    "age_pt",
+=======
+    "fueltype_Petrol_car",
+    "pt_access_time_hours",
+    "pt_rail_time_hours",
+    "pt_bus_time_hours",
+    "pt_waiting_time_hours",
+    "pt_interchanges_tens",
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        age = number(row, "age") / 100.0
+        out[i, 1, 35] = age
+        out[i, 2, 36] = age
+=======
+        for col, key in (
+            (35, "pt_access_time_min"),
+            (36, "pt_rail_time_min"),
+            (37, "pt_bus_time_min"),
+            (38, "pt_waiting_time_min"),
+        ):
+            out[i, 2, col] = -number(row, key) / 60.0
+        out[i, 2, 39] = -number(row, "pt_n_interchanges") / 10.0
+>>>>>>> REPLACE

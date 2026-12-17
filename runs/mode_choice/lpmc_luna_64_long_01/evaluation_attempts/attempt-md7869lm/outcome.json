@@ -1,0 +1,14 @@
+{
+  "attempt_id": "attempt-md7869lm",
+  "status": "complete",
+  "finished_at": "2026-11-11T22:47:40.344336+00:00",
+  "result": {
+    "metrics": {
+      "combined_score": 0.5663122104788864,
+      "feature_count": 39.0
+    },
+    "details": {
+      "evaluation": "e4aa6aa36a3a9e9f-f7a718f756ee44b1a564abb593c86c0c"
+    }
+  }
+}

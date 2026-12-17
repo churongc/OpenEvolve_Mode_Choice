@@ -1,0 +1,24 @@
+<design_rationale>
+- Retain the well-performing mode-specific linear times, costs, PT components, and car-access terms.
+- Add a PT interchange disutility, which captures transfer burden not represented by total time; its benefit is a hypothesis and may be limited by correlation with PT time.
+</design_rationale>
+
+<<<<<<< SEARCH
+    "car_ownership_any",
+    "car_ownership_two_plus",
+]
+=======
+    "car_ownership_any",
+    "car_ownership_two_plus",
+    "pt_interchanges",
+]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 3, 11] = float(row["driving_license"])
+=======
+        x[i, 2, 10] = float(row["pt_waiting_time_min"]) / 60.0
+        x[i, 2, 14] = float(row["pt_n_interchanges"])
+        x[i, 3, 11] = float(row["driving_license"])
+>>>>>>> REPLACE

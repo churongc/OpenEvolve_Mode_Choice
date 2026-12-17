@@ -1,0 +1,19 @@
+{
+  "state": "complete",
+  "model": "gpt-6-luna",
+  "started_at": "2026-11-11T22:21:04.495822+00:00",
+  "finished_at": "2026-11-11T22:21:15.817189+00:00",
+  "response_type": "str",
+  "usage": {
+    "prompt_tokens": 1823,
+    "completion_tokens": 554,
+    "total_tokens": 2377,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": null
+    },
+    "model": "gpt-6-luna",
+    "provider_output_cap": 128000,
+    "output_limit_source": "provider"
+  }
+}
